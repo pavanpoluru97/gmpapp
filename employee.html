@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Employee Attendance</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="employee.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">👷</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Employee Attendance</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="masters-main">
+
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">👷</span>
+    <div>
+      <div class="masters-heading-title">Employee Attendance</div>
+      <div class="masters-heading-sub">Record daily attendance, behaviour &amp; work rating</div>
+    </div>
+  </div>
+
+  <!-- ══ TWO-COLUMN LAYOUT: form left, records right ══ -->
+  <div class="emp-layout">
+
+    <!-- ══════════ LEFT: ENTRY FORM ══════════ -->
+    <div class="emp-form-col">
+      <div class="emp-form-card">
+
+        <!-- Form header -->
+        <div class="emp-form-header">
+          <div class="emp-form-title">➕ Add Attendance Record</div>
+          <span class="emp-edit-badge hidden" id="emp_editBadge">✏️ Editing</span>
+        </div>
+
+        <div class="emp-form-body" id="emp_formBody">
+
+          <!-- ── 1. Employee Name ── -->
+          <div class="mfg-sec-heading">👤 Employee Details</div>
+
+          <div class="form-field">
+            <label class="form-label" for="emp_name">
+              Employee Name <span class="req">*</span>
+            </label>
+            <div class="emp-select-wrap">
+              <select class="form-input" id="emp_name">
+                <option value="">⏳ Loading employees…</option>
+              </select>
+              <button class="emp-refresh-btn" id="emp_refreshNames" title="Reload employee list">🔄</button>
+            </div>
+          </div>
+
+          <!-- ── 2. Date ── -->
+          <div class="form-field">
+            <label class="form-label" for="emp_date">
+              Date <span class="req">*</span>
+            </label>
+            <input class="form-input" type="date" id="emp_date" />
+          </div>
+
+          <!-- ── 3. In Time / Out Time ── -->
+          <div class="mfg-sec-heading">⏱️ Time Details</div>
+
+          <div class="mfg-two-col">
+            <div class="form-field">
+              <label class="form-label" for="emp_inTime">
+                In Time <span class="req">*</span>
+              </label>
+              <input class="form-input" type="time" id="emp_inTime" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="emp_outTime">
+                Out Time <span class="req">*</span>
+              </label>
+              <input class="form-input" type="time" id="emp_outTime" />
+            </div>
+          </div>
+
+          <!-- ── 4. Attendance ── -->
+          <div class="mfg-sec-heading">📋 Attendance</div>
+
+          <div class="form-field">
+            <label class="form-label">Attendance <span class="req">*</span></label>
+            <div class="emp-attendance-grid" id="emp_attendanceGroup">
+              <label class="emp-att-option">
+                <input type="radio" name="emp_attendance" value="Present" />
+                <span class="emp-att-btn">✅ Present</span>
+              </label>
+              <label class="emp-att-option">
+                <input type="radio" name="emp_attendance" value="Absent" />
+                <span class="emp-att-btn">❌ Absent</span>
+              </label>
+              <label class="emp-att-option">
+                <input type="radio" name="emp_attendance" value="Half Day → First Half" />
+                <span class="emp-att-btn">🌅 Half Day → First Half</span>
+              </label>
+              <label class="emp-att-option">
+                <input type="radio" name="emp_attendance" value="Half Day → Second Half" />
+                <span class="emp-att-btn">🌇 Half Day → Second Half</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ── 5. Behaviour Star Rating ── -->
+          <div class="mfg-sec-heading">⭐ Ratings</div>
+
+          <div class="form-field">
+            <label class="form-label">Behaviour <span class="req">*</span></label>
+            <div class="emp-star-row" id="emp_behaviourStars" data-field="emp_behaviour">
+              <span class="emp-star" data-val="1">★</span>
+              <span class="emp-star" data-val="2">★</span>
+              <span class="emp-star" data-val="3">★</span>
+              <span class="emp-star" data-val="4">★</span>
+              <span class="emp-star" data-val="5">★</span>
+            </div>
+            <input type="hidden" id="emp_behaviour" value="" />
+            <span class="emp-star-label" id="emp_behaviourLabel">Click a star to rate</span>
+          </div>
+
+          <!-- ── 6. Working Star Rating ── -->
+          <div class="form-field">
+            <label class="form-label">Working <span class="req">*</span></label>
+            <div class="emp-star-row" id="emp_workingStars" data-field="emp_working">
+              <span class="emp-star" data-val="1">★</span>
+              <span class="emp-star" data-val="2">★</span>
+              <span class="emp-star" data-val="3">★</span>
+              <span class="emp-star" data-val="4">★</span>
+              <span class="emp-star" data-val="5">★</span>
+            </div>
+            <input type="hidden" id="emp_working" value="" />
+            <span class="emp-star-label" id="emp_workingLabel">Click a star to rate</span>
+          </div>
+
+        </div>
+        <!-- /emp_formBody -->
+
+        <!-- Form actions -->
+        <div class="emp-form-actions">
+          <button class="btn-save" id="emp_saveBtn">💾 Save Record</button>
+          <button class="btn-cancel" id="emp_clearBtn">🔄 Clear</button>
+        </div>
+
+      </div>
+    </div>
+    <!-- /form col -->
+
+    <!-- ══════════ RIGHT: RECORDS TABLE ══════════ -->
+    <div class="emp-records-col">
+      <div class="emp-records-card">
+
+        <!-- Records header -->
+        <div class="emp-records-header">
+          <span class="emp-records-title">📋 Attendance Records</span>
+          <span class="mfg-count-badge" id="emp_countBadge">0 records</span>
+          <input
+            class="panel-search"
+            type="search"
+            id="emp_search"
+            placeholder="🔍 Search…"
+            style="width:160px;height:38px;"
+          />
+        </div>
+
+        <!-- Date filter -->
+        <div class="mfg-filter-row">
+          <span class="mfg-filter-label">📅 Filter by Date:</span>
+          <input class="mfg-date-input" type="date" id="emp_filterFrom" title="From date" />
+          <span style="font-size:0.82rem;font-weight:700;color:#aaa;">to</span>
+          <input class="mfg-date-input" type="date" id="emp_filterTo" title="To date" />
+          <button class="btn-clear-filter" id="emp_clearFilter">✕ Clear</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap" style="border-radius:0 0 16px 16px;">
+          <table class="master-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Employee</th>
+                <th>In Time</th>
+                <th>Out Time</th>
+                <th>Attendance</th>
+                <th>Behaviour</th>
+                <th>Working</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="emp_tbody">
+              <tr class="empty-row"><td colspan="9">No records yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+    <!-- /records col -->
+
+  </div>
+  <!-- /emp-layout -->
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- ══════════ VIEW MODAL ══════════ -->
+<div class="modal-bg hidden" id="emp_viewModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title">👁️ View Attendance Record</h2>
+      <button class="btn-modal-x" id="emp_viewClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="emp_viewBody" style="display:block;grid-template-columns:1fr;"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="emp_viewCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DELETE MODAL ══════════ -->
+<div class="modal-bg hidden" id="emp_deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Record?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="emp_deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel" id="emp_deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="employee.js"></script>
+</body>
+</html>

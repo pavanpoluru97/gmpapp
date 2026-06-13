@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Chart.js (same CDN convention as the Google Fonts link above) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">📊</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Dashboard</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="dash-main">
+
+  <div class="dash-heading">
+    <span class="dash-heading-emoji">📊</span>
+    <div>
+      <div class="dash-heading-title">Business Dashboard</div>
+      <div class="dash-heading-sub">Insights &amp; decision-making across all modules</div>
+    </div>
+    <span class="dash-source-pill" id="dash_source" style="margin-left:auto;">—</span>
+  </div>
+
+  <!-- ══ FILTERS ══ -->
+  <div class="dash-filter-bar">
+    <div class="dash-filter-field">
+      <label class="dash-filter-label" for="dash_asOn">As On Date</label>
+      <input class="dash-filter-input" type="date" id="dash_asOn" title="Inventory snapshot date" />
+    </div>
+    <div class="dash-filter-field">
+      <label class="dash-filter-label" for="dash_from">From Date</label>
+      <input class="dash-filter-input" type="date" id="dash_from" title="Range start" />
+    </div>
+    <div class="dash-filter-field">
+      <label class="dash-filter-label" for="dash_to">To Date</label>
+      <input class="dash-filter-input" type="date" id="dash_to" title="Range end" />
+    </div>
+    <div class="dash-filter-actions">
+      <button class="dash-btn dash-btn-primary" id="dash_refresh">🔄 Refresh</button>
+      <button class="dash-btn dash-btn-ghost" id="dash_reset">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 1: BUSINESS SUMMARY CARDS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">💼</span>
+      <span class="dash-section-title">Business Summary</span>
+    </div>
+    <div class="dash-kpi-grid" id="dash_kpis"><!-- KPI cards injected --></div>
+  </section>
+
+  <!-- ══ SECTION 2: SALES ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">💰</span>
+      <span class="dash-section-title">Sales Analytics</span>
+      <span class="dash-section-insight" id="dash_salesInsight">—</span>
+    </div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">🥧 Product-wise Sales Amount</div>
+        <div class="dash-chart-wrap"><canvas id="dash_salesPie"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">📊 Product-wise Sales Quantity</div>
+        <div class="dash-chart-wrap"><canvas id="dash_salesQtyBar"></canvas></div>
+      </div>
+    </div>
+    <div class="dash-grid-2" style="margin-top:16px;">
+      <div class="dash-card">
+        <div class="dash-card-title">🏆 Top 10 Selling Products</div>
+        <table class="dash-mini-table">
+          <thead><tr><th>#</th><th>Product</th><th class="num">Amount</th><th class="num">Qty</th><th class="num">Txns</th></tr></thead>
+          <tbody id="dash_topProducts"></tbody>
+        </table>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">🐌 Lowest Selling Products</div>
+        <table class="dash-mini-table">
+          <thead><tr><th>#</th><th>Product</th><th class="num">Amount</th><th class="num">Qty</th><th class="num">Txns</th></tr></thead>
+          <tbody id="dash_lowProducts"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 3: CUSTOMER ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">👥</span>
+      <span class="dash-section-title">Customer Analytics</span>
+      <span class="dash-section-insight" id="dash_custInsight">—</span>
+    </div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">📈 Daily Customer Count</div>
+        <div class="dash-chart-wrap"><canvas id="dash_custDaily"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">📅 Weekly &amp; Monthly Trend</div>
+        <div class="dash-chart-wrap"><canvas id="dash_custTrend"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 4: RAW MATERIAL UTILIZATION ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">🌾</span>
+      <span class="dash-section-title">Raw Material Utilization</span>
+      <span class="dash-section-insight" id="dash_rmInsight">—</span>
+    </div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">📊 Consumption by Product (stacked)</div>
+        <div class="dash-chart-wrap tall"><canvas id="dash_rmStacked"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">🥧 Total Material Consumption Share</div>
+        <div class="dash-chart-wrap tall"><canvas id="dash_rmPie"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 5: PRODUCT MANUFACTURING ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">🏭</span>
+      <span class="dash-section-title">Manufacturing Analytics</span>
+      <span class="dash-section-insight" id="dash_mfgInsight">—</span>
+    </div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">📊 Product-wise Production</div>
+        <div class="dash-chart-wrap"><canvas id="dash_mfgProduct"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">📈 Date-wise &amp; Monthly Production Trend</div>
+        <div class="dash-chart-wrap"><canvas id="dash_mfgTrend"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 6: ORDER ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">🚛</span>
+      <span class="dash-section-title">Order Analytics</span>
+      <span class="dash-section-insight" id="dash_ordInsight">—</span>
+    </div>
+    <div class="dash-metric-row" id="dash_ordMetrics"></div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">📈 Orders Per Day</div>
+        <div class="dash-chart-wrap"><canvas id="dash_ordPerDay"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">📊 Orders Per Product</div>
+        <div class="dash-chart-wrap"><canvas id="dash_ordPerProduct"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 7: MILK PROCUREMENT ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">🥛</span>
+      <span class="dash-section-title">Milk Procurement Analytics</span>
+      <span class="dash-section-insight" id="dash_milkInsight">—</span>
+    </div>
+    <div class="dash-metric-row" id="dash_milkMetrics"></div>
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title">🥧 Procurement by Milk Type</div>
+        <div class="dash-chart-wrap"><canvas id="dash_milkPie"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title">⚖️ Gain / Loss Summary</div>
+        <div class="dash-chart-wrap"><canvas id="dash_milkGainLoss"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 8: INVENTORY ANALYTICS ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">📦</span>
+      <span class="dash-section-title">Inventory Analytics</span>
+      <span class="dash-section-insight" id="dash_invAsOf">—</span>
+    </div>
+    <div class="dash-card">
+      <div class="dash-inv-legend">
+        <span><i class="dash-dot g"></i> Healthy</span>
+        <span><i class="dash-dot y"></i> Low — Reorder Required</span>
+        <span><i class="dash-dot r"></i> Critical — Out of Stock</span>
+      </div>
+      <div class="dash-inv-grid" id="dash_inventory"></div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 9: TOP INSIGHTS PANEL ══ -->
+  <section class="dash-section">
+    <div class="dash-section-head">
+      <span class="dash-section-emoji">💡</span>
+      <span class="dash-section-title">Top Insights</span>
+    </div>
+    <div class="dash-insights" id="dash_insightsPanel"></div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- ══════════ LOADING OVERLAY ══════════ -->
+<div class="dash-loading-overlay hidden" id="dash_loading">
+  <div class="dash-spinner"></div>
+  <div class="dash-loading-text">Crunching the numbers…</div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

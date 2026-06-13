@@ -1,0 +1,23 @@
+<!-- ================================================================
+   PATCH — index.html change for Employee Attendance module
+   INSTRUCTIONS:
+     1. Open your existing index.html
+     2. Find the "Employees" nav-card button (around line 30 in the
+        cards-grid section). It currently reads:
+
+          <button class="nav-card" data-module="Employees" style="--card-bg:#D1ECF1; --card-border:#17A2B8;">
+
+     3. Add   data-link="employee.html"   to that button, so it becomes:
+
+          <button class="nav-card" data-module="Employees" data-link="employee.html" style="--card-bg:#D1ECF1; --card-border:#17A2B8;">
+
+     That is the ONLY change needed in index.html.
+     The existing script.js card-click logic already checks for
+     data-link and navigates directly when present.
+================================================================ -->
+
+<!-- BEFORE (existing line): -->
+<button class="nav-card" data-module="Employees" style="--card-bg:#D1ECF1; --card-border:#17A2B8;">
+
+<!-- AFTER (replace with): -->
+<button class="nav-card" data-module="Employees" data-link="employee.html" style="--card-bg:#D1ECF1; --card-border:#17A2B8;">

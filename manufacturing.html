@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Manufacturing Production</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="manufacturing.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">🏭</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Manufacturing Production</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="masters-main">
+
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">🏭</span>
+    <div>
+      <div class="masters-heading-title">Manufacturing Production</div>
+      <div class="masters-heading-sub">Record production batches and yield details</div>
+    </div>
+  </div>
+
+  <!-- ══ TWO-COLUMN LAYOUT: form left, records right ══ -->
+  <div class="mfg-layout">
+
+    <!-- ══════════ LEFT: ENTRY FORM ══════════ -->
+    <div class="mfg-form-col">
+      <div class="mfg-form-card">
+
+        <!-- Form header -->
+        <div class="mfg-form-header">
+          <div class="mfg-form-title">➕ Add / Edit Production Record</div>
+          <span class="mfg-edit-badge" id="mfg_editBadge">✏️ Editing</span>
+        </div>
+
+        <div class="mfg-form-body" id="mfg_formBody">
+
+          <!-- ── 1. Product Name ── -->
+          <div class="mfg-sec-heading">📦 Product Details</div>
+
+          <div class="form-field">
+            <label class="form-label" for="mfg_productName">
+              Product Name <span class="req">*</span>
+            </label>
+            <select class="form-input" id="mfg_productName">
+              <option value="">-- Select Product --</option>
+            </select>
+          </div>
+
+          <!-- ── 2. Date and Time ── -->
+          <div class="form-field">
+            <label class="form-label" for="mfg_dateTime">
+              Date &amp; Time <span class="req">*</span>
+            </label>
+            <input class="form-input" type="datetime-local" id="mfg_dateTime" />
+          </div>
+
+          <!-- ── 3. Raw Materials ── -->
+          <div class="mfg-sec-heading">🌾 Raw Materials Used</div>
+
+          <div class="mfg-rm-list" id="mfg_rmList">
+            <!-- Raw material rows injected here by JS -->
+          </div>
+
+          <button class="btn-add-rm" id="mfg_addRmBtn" type="button">
+            ➕ Add Raw Material
+          </button>
+
+          <!-- ── 4. Time Taken ── -->
+          <div class="mfg-sec-heading">⏱️ Production Details</div>
+
+          <div class="form-field">
+            <label class="form-label" for="mfg_timeTaken">
+              Time Taken <span class="req">*</span>
+              <span style="font-weight:600;color:#aaa;margin-left:4px;">(hh:mm:ss)</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="mfg_timeTaken"
+              placeholder="e.g. 02:30:00"
+              maxlength="8"
+            />
+            <span class="mfg-field-error" id="mfg_timeTakenErr">
+              ⚠️ Format must be hh:mm:ss (e.g. 02:30:00)
+            </span>
+          </div>
+
+          <!-- ── 5. Made By ── -->
+          <div class="form-field">
+            <label class="form-label" for="mfg_madeBy">
+              Made By <span class="req">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="mfg_madeBy"
+              placeholder="Enter name of person"
+            />
+          </div>
+
+          <!-- ── 6. Yield ── -->
+          <div class="mfg-sec-heading">📊 Yield</div>
+
+          <div class="mfg-two-col">
+            <div class="form-field">
+              <label class="form-label" for="mfg_yieldQty">
+                Yield Quantity <span class="req">*</span>
+              </label>
+              <input
+                class="form-input"
+                type="number"
+                id="mfg_yieldQty"
+                min="0"
+                step="0.001"
+                placeholder="e.g. 50.5"
+              />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="mfg_yieldUnit">
+                Yield Unit <span class="req">*</span>
+              </label>
+              <select class="form-input" id="mfg_yieldUnit">
+                <option value="">-- Unit --</option>
+                <option value="kgs">kgs</option>
+                <option value="lit">lit</option>
+                <option value="packets">packets</option>
+                <option value="nos">nos</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+        <!-- /mfg_formBody -->
+
+        <!-- Form actions -->
+        <div class="mfg-form-actions">
+          <button class="btn-save" id="mfg_saveBtn">💾 Save Record</button>
+          <button class="btn-cancel" id="mfg_clearBtn">🔄 Clear</button>
+        </div>
+
+      </div>
+    </div>
+    <!-- /form col -->
+
+    <!-- ══════════ RIGHT: RECORDS TABLE ══════════ -->
+    <div class="mfg-records-col">
+      <div class="mfg-records-card">
+
+        <!-- Records header -->
+        <div class="mfg-records-header">
+          <span class="mfg-records-title">📋 Production Records</span>
+          <span class="mfg-count-badge" id="mfg_countBadge">0 records</span>
+          <input
+            class="panel-search"
+            type="search"
+            id="mfg_search"
+            placeholder="🔍 Search…"
+            style="width:160px;height:38px;"
+          />
+        </div>
+
+        <!-- Date filter -->
+        <div class="mfg-filter-row">
+          <span class="mfg-filter-label">📅 Filter by Date:</span>
+          <input class="mfg-date-input" type="date" id="mfg_filterFrom" title="From date" />
+          <span style="font-size:0.82rem;font-weight:700;color:#aaa;">to</span>
+          <input class="mfg-date-input" type="date" id="mfg_filterTo" title="To date" />
+          <button class="btn-clear-filter" id="mfg_clearFilter">✕ Clear</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap" style="border-radius:0 0 16px 16px;">
+          <table class="master-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Production ID</th>
+                <th>Product</th>
+                <th>Date &amp; Time</th>
+                <th>Raw Materials</th>
+                <th>Time Taken</th>
+                <th>Made By</th>
+                <th>Yield</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mfg_tbody">
+              <tr class="empty-row"><td colspan="9">No records yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+    <!-- /records col -->
+
+  </div>
+  <!-- /mfg-layout -->
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- ══════════ VIEW MODAL ══════════ -->
+<div class="modal-bg hidden" id="mfg_viewModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title">👁️ View Production Record</h2>
+      <button class="btn-modal-x" id="mfg_viewClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="mfg_viewBody" style="display:block;grid-template-columns:1fr;"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="mfg_viewCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DELETE MODAL ══════════ -->
+<div class="modal-bg hidden" id="mfg_deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Record?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="mfg_deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel" id="mfg_deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="manufacturing.js"></script>
+</body>
+</html>

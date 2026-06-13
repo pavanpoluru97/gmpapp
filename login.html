@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="login-body">
+
+  <div class="login-page">
+
+    <!-- TOP YELLOW BAND with logo -->
+    <div class="login-top-band">
+      <!-- Logo circle — joyful cow looking upward -->
+      <div class="login-logo-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="70" height="70" aria-label="Happy cow logo">
+          <!-- Body -->
+          <ellipse cx="50" cy="68" rx="28" ry="22" fill="#fff" stroke="#d4a843" stroke-width="2"/>
+          <!-- Body patch -->
+          <ellipse cx="58" cy="72" rx="10" ry="8" fill="#d4a843" opacity="0.5"/>
+          <ellipse cx="40" cy="65" rx="7" ry="6" fill="#d4a843" opacity="0.4"/>
+          <!-- Head -->
+          <ellipse cx="50" cy="42" rx="20" ry="18" fill="#fff" stroke="#d4a843" stroke-width="2"/>
+          <!-- Head patch -->
+          <ellipse cx="54" cy="38" rx="8" ry="6" fill="#d4a843" opacity="0.45"/>
+          <!-- Ears -->
+          <ellipse cx="28" cy="38" rx="7" ry="5" fill="#fff" stroke="#d4a843" stroke-width="1.5" transform="rotate(-20 28 38)"/>
+          <ellipse cx="28" cy="38" rx="4" ry="3" fill="#f4c0c0" transform="rotate(-20 28 38)"/>
+          <ellipse cx="72" cy="38" rx="7" ry="5" fill="#fff" stroke="#d4a843" stroke-width="1.5" transform="rotate(20 72 38)"/>
+          <ellipse cx="72" cy="38" rx="4" ry="3" fill="#f4c0c0" transform="rotate(20 72 38)"/>
+          <!-- Horns (curved, pointing up joyfully) -->
+          <path d="M34 26 Q28 12 22 16" stroke="#c8860a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 26 Q72 12 78 16" stroke="#c8860a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Eyes — big, happy, looking slightly upward -->
+          <ellipse cx="42" cy="37" rx="4.5" ry="5" fill="#2c1a0e"/>
+          <ellipse cx="58" cy="37" rx="4.5" ry="5" fill="#2c1a0e"/>
+          <!-- Eye shine -->
+          <circle cx="43.5" cy="35" r="1.5" fill="#fff"/>
+          <circle cx="59.5" cy="35" r="1.5" fill="#fff"/>
+          <!-- Eye brows raised (joyful/upward look) -->
+          <path d="M38 31 Q42 28.5 46 31" stroke="#2c1a0e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M54 31 Q58 28.5 62 31" stroke="#2c1a0e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Snout -->
+          <ellipse cx="50" cy="52" rx="11" ry="8" fill="#f9d8c8" stroke="#e8a88a" stroke-width="1.2"/>
+          <!-- Nostrils -->
+          <ellipse cx="45.5" cy="53" rx="2.2" ry="1.5" fill="#e07070" opacity="0.7"/>
+          <ellipse cx="54.5" cy="53" rx="2.2" ry="1.5" fill="#e07070" opacity="0.7"/>
+          <!-- Big smile -->
+          <path d="M43 57 Q50 63 57 57" stroke="#c0604a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Legs -->
+          <rect x="30" y="86" width="8" height="12" rx="4" fill="#fff" stroke="#d4a843" stroke-width="1.5"/>
+          <rect x="42" y="88" width="8" height="10" rx="4" fill="#fff" stroke="#d4a843" stroke-width="1.5"/>
+          <rect x="54" y="88" width="8" height="10" rx="4" fill="#fff" stroke="#d4a843" stroke-width="1.5"/>
+          <rect x="64" y="86" width="8" height="12" rx="4" fill="#fff" stroke="#d4a843" stroke-width="1.5"/>
+          <!-- Tail -->
+          <path d="M78 62 Q88 54 84 46 Q82 42 86 38" stroke="#d4a843" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="86" cy="36" rx="4" ry="3" fill="#d4a843" transform="rotate(20 86 36)"/>
+          <!-- Udder -->
+          <ellipse cx="50" cy="88" rx="10" ry="5" fill="#f4c0c0" stroke="#e8a0a0" stroke-width="1"/>
+          <!-- Stars/sparkles around head — joyful look upward -->
+          <text x="18" y="22" font-size="9" fill="#f5a623">✦</text>
+          <text x="74" y="20" font-size="7" fill="#f5a623">✦</text>
+          <text x="47" y="12" font-size="8" fill="#f5a623">✦</text>
+        </svg>
+      </div>
+      <h1 class="login-company-name">GoldenDairyProducts</h1>
+      <p class="login-tagline">Accounts &amp; Management</p>
+    </div>
+
+    <!-- WHITE CARD -->
+    <div class="login-card">
+
+      <h2 class="login-card-heading">👋 Welcome! Please Login</h2>
+
+      <!-- Error box -->
+      <div class="login-error hidden" id="loginError">
+        ❌ &nbsp;Wrong ID or Password. Please try again.
+      </div>
+
+      <!-- User ID -->
+      <div class="field-group">
+        <label class="field-label" for="userId">
+          <span class="field-emoji">🪪</span> User ID
+        </label>
+        <input
+          class="field-input"
+          type="text"
+          id="userId"
+          placeholder="Type your User ID here"
+          autocomplete="username"
+          autocapitalize="none"
+        />
+      </div>
+
+      <!-- Password -->
+      <div class="field-group">
+        <label class="field-label" for="password">
+          <span class="field-emoji">🔒</span> Password
+        </label>
+        <div class="pw-wrap">
+          <input
+            class="field-input"
+            type="password"
+            id="password"
+            placeholder="Type your Password here"
+            autocomplete="current-password"
+          />
+          <button class="pw-toggle" id="togglePw" type="button" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+
+      <!-- Login button -->
+      <button class="btn-big-login" id="loginBtn" type="button">
+        ✅ &nbsp; LOGIN
+      </button>
+
+      <!-- Loading -->
+      <p class="login-loading hidden" id="loginLoading">⏳ Please wait…</p>
+
+    </div>
+    <!-- /login-card -->
+
+    <!-- Demo hint -->
+    <div class="login-hint-box">
+      <strong>Demo Login:</strong><br/>
+      ID: <code>admin</code> &nbsp; Password: <code>admin123</code>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

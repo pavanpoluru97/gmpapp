@@ -1,0 +1,223 @@
+/* ================================================================
+   GoldenDairyProducts — productavailability.css
+   Only for productavailability.html — does NOT touch any other CSS
+================================================================ */
+
+/* ── Two-column layout (form left, result right) ────────────── */
+.pa-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .pa-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ──────────────────────────────────────────────── */
+.pa-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Form header ────────────────────────────────────────────── */
+.pa-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff5f0;
+  border-bottom: 2px solid #f0f0f0;
+}
+.pa-form-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #E8671A;
+  padding-left: 10px;
+}
+
+/* ── Form body ──────────────────────────────────────────────── */
+.pa-form-body {
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Note box ───────────────────────────────────────────────── */
+.pa-note {
+  background: #fff8f0;
+  border: 1.5px solid #fde8c8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #b55a00;
+  line-height: 1.5;
+}
+
+/* ── Form actions ───────────────────────────────────────────── */
+.pa-form-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 2px solid #f0f0f0;
+  background: #fafafa;
+  justify-content: flex-end;
+}
+
+/* ── Result column wrapper ──────────────────────────────────── */
+.pa-result-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Result card ────────────────────────────────────────────── */
+.pa-result-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+  animation: fadeUp 0.3s ease;
+}
+.pa-result-card.hidden { display: none; }
+
+/* ── Result header ──────────────────────────────────────────── */
+.pa-result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #fff5f0;
+  border-bottom: 2px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+.pa-result-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  flex: 1;
+  min-width: 140px;
+}
+.pa-result-badge {
+  background: #E8671A;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border-radius: 20px;
+  padding: 3px 12px;
+  white-space: nowrap;
+}
+
+/* ── Result rows ────────────────────────────────────────────── */
+.pa-result-body {
+  display: flex;
+  flex-direction: column;
+}
+.pa-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid #f3f3f3;
+  gap: 12px;
+}
+.pa-result-row:last-child { border-bottom: none; }
+
+.pa-result-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+}
+.pa-result-value {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  text-align: right;
+}
+.pa-mfg-value  { color: #1565C0; }
+.pa-sold-value { color: #c62828; }
+
+/* ── Available row — highlighted ────────────────────────────── */
+.pa-available-row {
+  background: #eafaf1;
+  border-radius: 0 0 16px 16px;
+}
+.pa-available-row .pa-result-label {
+  font-size: 0.92rem;
+  color: #1a6b3c;
+}
+.pa-available-value {
+  font-size: 1.35rem !important;
+  font-weight: 900 !important;
+  color: #1a8a4a !important;
+}
+
+/* ── Empty state ────────────────────────────────────────────── */
+.pa-empty-state {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.06);
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.pa-empty-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  opacity: 0.4;
+}
+.pa-empty-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+/* ── History card ────────────────────────────────────────────── */
+.pa-history-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.pa-history-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fff5f0;
+  flex-wrap: wrap;
+}
+.pa-history-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+}
+.pa-count-badge {
+  background: #E8671A;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border-radius: 20px;
+  padding: 3px 10px;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .pa-form-actions  { flex-direction: column; }
+  .pa-result-header { flex-direction: column; align-items: stretch; }
+}

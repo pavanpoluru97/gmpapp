@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Masters</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER (same as index.html) ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">🥛</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Masters</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MASTERS MAIN ══════════ -->
+<main class="masters-main">
+
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">⚙️</span>
+    <div>
+      <div class="masters-heading-title">Masters</div>
+      <div class="masters-heading-sub">Manage your reference data</div>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar" id="tabBar" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="product">📦 Product</button>
+    <button class="tab-btn" role="tab" data-tab="rawmaterial">🌾 Raw Material</button>
+    <button class="tab-btn" role="tab" data-tab="employee">👷 Employee</button>
+    <button class="tab-btn" role="tab" data-tab="supplier">🚚 Supplier</button>
+    <button class="tab-btn" role="tab" data-tab="customer">🧑 Customer</button>
+    <button class="tab-btn" role="tab" data-tab="expensehead">🧾 Expense Head</button>
+    <button class="tab-btn" role="tab" data-tab="bankacc">🏦 Bank Account</button>
+  </div>
+
+  <!-- 1. PRODUCT MASTER -->
+  <section class="tab-panel active" id="tab-product" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-product" placeholder="🔍  Search products…" />
+      </div>
+      <button class="btn-add" id="addProductBtn">➕ Add Product</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Product Code</th><th>Product Name</th>
+          <th>Category</th><th>Unit</th><th>Quantity</th><th>Price (₹)</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-product"><tr class="empty-row"><td colspan="9">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. RAW MATERIAL MASTER -->
+  <section class="tab-panel" id="tab-rawmaterial" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-rawmaterial" placeholder="🔍  Search raw materials…" />
+      </div>
+      <button class="btn-add" id="addRawMaterialBtn">➕ Add Raw Material</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Item Code</th><th>Item Name</th>
+          <th>Unit</th><th>Purchase Price</th><th>Reorder Level</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-rawmaterial"><tr class="empty-row"><td colspan="8">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. EMPLOYEE MASTER -->
+  <section class="tab-panel" id="tab-employee" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-employee" placeholder="🔍  Search employees…" />
+      </div>
+      <button class="btn-add" id="addEmployeeBtn">➕ Add Employee</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Employee ID</th><th>Name</th><th>Role</th>
+          <th>Salary</th><th>Join Date</th><th>Mobile</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-employee"><tr class="empty-row"><td colspan="9">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. SUPPLIER MASTER -->
+  <section class="tab-panel" id="tab-supplier" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-supplier" placeholder="🔍  Search suppliers…" />
+      </div>
+      <button class="btn-add" id="addSupplierBtn">➕ Add Supplier</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Supplier Code</th><th>Supplier Name</th>
+          <th>Contact Person</th><th>Mobile</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-supplier"><tr class="empty-row"><td colspan="7">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. CUSTOMER MASTER -->
+  <section class="tab-panel" id="tab-customer" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-customer" placeholder="🔍  Search customers…" />
+      </div>
+      <button class="btn-add" id="addCustomerBtn">➕ Add Customer</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Customer Code</th><th>Customer Name</th>
+          <th>Type</th><th>Mobile</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-customer"><tr class="empty-row"><td colspan="7">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. EXPENSE HEAD MASTER -->
+  <section class="tab-panel" id="tab-expensehead" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-expensehead" placeholder="🔍  Search expense heads…" />
+      </div>
+      <button class="btn-add" id="addExpenseHeadBtn">➕ Add Expense Head</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Expense Code</th><th>Expense Name</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-expensehead"><tr class="empty-row"><td colspan="5">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. BANK ACCOUNT MASTER -->
+  <section class="tab-panel" id="tab-bankacc" role="tabpanel">
+    <div class="panel-toolbar">
+      <div class="panel-search-wrap">
+        <input class="panel-search" type="search" id="search-bankacc" placeholder="🔍  Search bank accounts…" />
+      </div>
+      <button class="btn-add" id="addBankAccBtn">➕ Add Bank Account</button>
+    </div>
+    <div class="table-wrap">
+      <table class="master-table">
+        <thead><tr>
+          <th>#</th><th>Bank Name</th><th>Account Type</th>
+          <th>Account Number</th><th>IFSC Code</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody-bankacc"><tr class="empty-row"><td colspan="7">No records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- FORM MODAL (Add / Edit) -->
+<div class="modal-bg hidden" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+  <div class="modal-box form-modal-box">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title" id="formModalTitle">Add Record</h2>
+      <button class="btn-modal-x" id="formModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="formModalBody"></div>
+    <div class="form-modal-footer">
+      <button class="btn-save"   id="formSaveBtn">💾 Save</button>
+      <button class="btn-cancel" id="formCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL (Read-only) -->
+<div class="modal-bg hidden" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+  <div class="modal-box form-modal-box">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title" id="viewModalTitle">View Record</h2>
+      <button class="btn-modal-x" id="viewModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="viewModalBody"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="viewModalCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-bg hidden" id="deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Record?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel"         id="deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="masters.js"></script>
+</body>
+</html>

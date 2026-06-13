@@ -1,0 +1,269 @@
+/* ================================================================
+   GoldenDairyProducts — manufacturing.css
+   Only for manufacturing.html — does NOT touch any other CSS file
+================================================================ */
+
+/* ── Two-column layout (form left, records right) ───────────── */
+.mfg-layout {
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1060px) {
+  .mfg-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ──────────────────────────────────────────────── */
+.mfg-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Form header ────────────────────────────────────────────── */
+.mfg-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fffbf0;
+  border-bottom: 2px solid #f0f0f0;
+}
+.mfg-form-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #f5a623;
+  padding-left: 10px;
+}
+.mfg-edit-badge {
+  background: #fff3cd;
+  border: 1.5px solid #f5c842;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  display: none;
+}
+.mfg-edit-badge.visible { display: inline-block; }
+
+/* ── Form body ──────────────────────────────────────────────── */
+.mfg-form-body {
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Two-col within form ────────────────────────────────────── */
+.mfg-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 520px) { .mfg-two-col { grid-template-columns: 1fr; } }
+
+/* ── Three-col (for raw material row) ──────────────────────── */
+.mfg-three-col {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+@media (max-width: 520px) { .mfg-three-col { grid-template-columns: 1fr; } }
+
+/* ── Raw material list container ────────────────────────────── */
+.mfg-rm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+/* ── Single raw material row ────────────────────────────────── */
+.mfg-rm-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  background: #fafafa;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  animation: fadeUp 0.2s ease;
+}
+@media (max-width: 520px) {
+  .mfg-rm-row { grid-template-columns: 1fr 1fr; }
+  .mfg-rm-row .btn-rm-remove { grid-column: 1 / -1; justify-self: end; }
+}
+
+/* ── Remove button ──────────────────────────────────────────── */
+.btn-rm-remove {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: #fadadd;
+  color: #c62828;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.12s;
+}
+.btn-rm-remove:hover { background: #f5c6cb; transform: scale(1.1); }
+
+/* ── Add raw material button ────────────────────────────────── */
+.btn-add-rm {
+  height: 40px;
+  background: #e8f4fd;
+  color: #1565c0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px dashed #90caf9;
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.btn-add-rm:hover { background: #bbdefb; border-color: #1565c0; }
+
+/* ── Section heading inside form ────────────────────────────── */
+.mfg-sec-heading {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #b55a00;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1.5px solid #fde8b4;
+  padding-bottom: 6px;
+  margin-top: 4px;
+}
+
+/* ── Error message below input ──────────────────────────────── */
+.mfg-field-error {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #c62828;
+  margin-top: -8px;
+  display: none;
+}
+.mfg-field-error.visible { display: block; }
+
+/* ── Form actions ───────────────────────────────────────────── */
+.mfg-form-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 2px solid #f0f0f0;
+  background: #fafafa;
+  justify-content: flex-end;
+}
+
+/* ── Records card ───────────────────────────────────────────── */
+.mfg-records-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Records header / toolbar ───────────────────────────────── */
+.mfg-records-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fffbf0;
+  flex-wrap: wrap;
+}
+.mfg-records-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  flex: 1;
+  min-width: 140px;
+}
+.mfg-count-badge {
+  background: #f5a623;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+/* ── Date filter row ────────────────────────────────────────── */
+.mfg-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+.mfg-filter-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #888;
+  flex-shrink: 0;
+}
+.mfg-date-input {
+  height: 38px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.mfg-date-input:focus { border-color: #f5a623; }
+.btn-clear-filter {
+  height: 38px;
+  background: #f0f0f0;
+  color: #555;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 0 14px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-clear-filter:hover { background: #e0e0e0; }
+
+/* ── Raw material tag display in table ──────────────────────── */
+.rm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.rm-tag {
+  background: #e8f4fd;
+  color: #0c5460;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mfg-form-actions { flex-direction: column; }
+  .mfg-records-header { flex-direction: column; align-items: stretch; }
+  .mfg-filter-row { flex-direction: column; align-items: stretch; }
+}

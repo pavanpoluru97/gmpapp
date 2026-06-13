@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Orders &amp; Daily Customers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="orders.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">🚛</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Orders &amp; Daily Customers</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="masters-main">
+
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">🚛</span>
+    <div>
+      <div class="masters-heading-title">Orders &amp; Daily Customers</div>
+      <div class="masters-heading-sub">Manage orders, advances, and daily deliveries</div>
+    </div>
+  </div>
+
+  <!-- ══ MODULE TAB BAR ══ -->
+  <div class="tab-bar" id="ord_tabBar" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="orders">🛒 Orders</button>
+    <button class="tab-btn"        role="tab" data-tab="dailycustomers">🏠 Daily Customers</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TAB 1: ORDERS
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel active" id="tab-orders" role="tabpanel">
+
+    <!-- Report Quick-links -->
+    <div class="ord-report-bar">
+      <button class="ord-report-btn" id="ord_rptPending">📦 Pending Deliveries</button>
+      <button class="ord-report-btn" id="ord_rptDelivered">✅ Delivered Orders</button>
+      <button class="ord-report-btn" id="ord_rptBalance">💰 Outstanding Balance</button>
+      <button class="ord-report-btn" id="ord_rptReturns">↩️ Returns Summary</button>
+      <button class="ord-report-btn ord-report-clear hidden" id="ord_rptClear">✕ Clear Filter</button>
+    </div>
+
+    <div class="ord-layout">
+
+      <!-- ════ LEFT: ORDER ENTRY FORM ════ -->
+      <div class="ord-form-col">
+        <div class="ord-form-card">
+
+          <div class="ord-form-header">
+            <div class="ord-form-title">➕ New Order</div>
+            <span class="ord-edit-badge" id="ord_editBadge">✏️ Editing</span>
+          </div>
+
+          <div class="ord-form-body" id="ord_formBody">
+
+            <!-- Section: Basic Info -->
+            <div class="mfg-sec-heading">📋 Order Details</div>
+
+            <!-- 1. Date of Entry (auto) -->
+            <div class="form-field">
+              <label class="form-label">Date of Entry</label>
+              <input class="form-input ord-readonly" type="text" id="ord_dateOfEntry" readonly placeholder="Auto-populated on save" />
+            </div>
+
+            <!-- 2. Ordered Date -->
+            <div class="mfg-two-col">
+              <div class="form-field">
+                <label class="form-label" for="ord_orderedDate">Ordered Date <span class="req">*</span></label>
+                <input class="form-input" type="date" id="ord_orderedDate" />
+              </div>
+              <!-- 7. Delivery Date -->
+              <div class="form-field">
+                <label class="form-label" for="ord_deliveryDate">Delivery Date <span class="req">*</span></label>
+                <input class="form-input" type="date" id="ord_deliveryDate" />
+              </div>
+            </div>
+
+            <!-- 3. Customer Name -->
+            <div class="form-field">
+              <label class="form-label" for="ord_customerName">Customer Name <span class="req">*</span></label>
+              <input class="form-input" type="text" id="ord_customerName" placeholder="Enter customer name" />
+            </div>
+
+            <!-- 10. Mobile Number -->
+            <div class="form-field">
+              <label class="form-label" for="ord_mobile">Mobile Number <span class="req">*</span></label>
+              <input class="form-input" type="tel" id="ord_mobile" maxlength="15" placeholder="e.g. 9876543210" />
+            </div>
+
+            <!-- 11. Address -->
+            <div class="form-field">
+              <label class="form-label" for="ord_address">Address</label>
+              <textarea class="form-input" id="ord_address" rows="2" placeholder="Delivery address"></textarea>
+            </div>
+
+            <!-- Section: Products -->
+            <div class="mfg-sec-heading">📦 Products Ordered</div>
+
+            <!-- 3. Product Ordered — multi-product rows -->
+            <div id="ord_productList" class="ord-product-list"></div>
+            <button class="ord-add-product-btn" id="ord_addProductBtn">➕ Add Product</button>
+
+            <!-- Section: Financials -->
+            <div class="mfg-sec-heading">💰 Financial Details</div>
+
+            <div class="mfg-two-col">
+              <!-- 6. Price Accepted -->
+              <div class="form-field">
+                <label class="form-label" for="ord_priceAccepted">Price Accepted (₹) <span class="req">*</span></label>
+                <input class="form-input" type="number" id="ord_priceAccepted" min="0" step="0.01" placeholder="0.00" />
+              </div>
+              <!-- 5. Advance Paid -->
+              <div class="form-field">
+                <label class="form-label" for="ord_advancePaid">Advance Paid (₹)</label>
+                <input class="form-input" type="number" id="ord_advancePaid" min="0" step="0.01" placeholder="0.00" value="0" />
+              </div>
+            </div>
+
+            <!-- 15. Balance Payment (auto-calculated) -->
+            <div class="form-field">
+              <label class="form-label">Balance Payment (Auto-calculated)</label>
+              <div class="ord-balance-display" id="ord_balanceDisplay">₹ --</div>
+            </div>
+
+            <!-- Section: Delivery -->
+            <div class="mfg-sec-heading">🚚 Delivery Info</div>
+
+            <!-- Cancel Order -->
+            <div class="form-field">
+              <label class="form-label" for="ord_cancelOrder">🚫 Cancel Order</label>
+              <select class="form-input" id="ord_cancelOrder">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="mfg-two-col">
+              <!-- 8. Delivery By -->
+              <div class="form-field">
+                <label class="form-label" for="ord_deliveryBy">Delivery By <span class="req">*</span></label>
+                <select class="form-input" id="ord_deliveryBy">
+                  <option value="">-- Select Person --</option>
+                </select>
+              </div>
+              <!-- 14. Delivery Status -->
+              <div class="form-field">
+                <label class="form-label" for="ord_deliveryStatus">Delivery Status</label>
+                <select class="form-input" id="ord_deliveryStatus">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Section: Returns (Optional) -->
+            <div class="mfg-sec-heading">↩️ Returns (Optional)</div>
+
+            <div class="mfg-two-col">
+              <!-- 12. Returned Quantity -->
+              <div class="form-field">
+                <label class="form-label" for="ord_returnQty">Returned Quantity</label>
+                <input class="form-input" type="number" id="ord_returnQty" min="0" step="0.001" placeholder="0" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ord_returnUnit">Return Unit</label>
+                <select class="form-input" id="ord_returnUnit">
+                  <option value="">-- Unit --</option>
+                  <option value="Kg">Kg</option>
+                  <option value="Grams">Grams</option>
+                  <option value="Litres">Litres</option>
+                  <option value="Millilitres">Millilitres</option>
+                  <option value="Pieces">Pieces</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 13. Return Remarks -->
+            <div class="form-field">
+              <label class="form-label" for="ord_returnRemarks">Return Remarks</label>
+              <textarea class="form-input" id="ord_returnRemarks" rows="2" placeholder="Reason for return or additional notes"></textarea>
+            </div>
+
+          </div><!-- /ord_formBody -->
+
+          <!-- Validation msg -->
+          <div class="ord-validation-msg hidden" id="ord_validationMsg"></div>
+
+          <!-- Actions -->
+          <div class="mfg-form-actions">
+            <button class="btn-save" id="ord_saveBtn">💾 Save Order</button>
+            <button class="btn-cancel" id="ord_clearBtn">🔄 Clear</button>
+          </div>
+
+        </div>
+      </div>
+      <!-- /form col -->
+
+      <!-- ════ RIGHT: RECORDS TABLE ════ -->
+      <div class="ord-records-col">
+        <div class="mfg-records-card">
+
+          <div class="mfg-records-header">
+            <span class="mfg-records-title">📋 Order Records</span>
+            <span class="mfg-count-badge" id="ord_countBadge">0 records</span>
+            <input class="panel-search" type="search" id="ord_search" placeholder="🔍 Search…" style="width:160px;height:38px;" />
+          </div>
+
+          <!-- Filters -->
+          <div class="ord-filter-row">
+            <input class="mfg-date-input" type="text" id="ord_fCustomer" placeholder="Customer name" style="flex:1;min-width:120px;" />
+            <input class="mfg-date-input" type="text" id="ord_fMobile" placeholder="Mobile" style="width:110px;" />
+            <input class="mfg-date-input" type="date" id="ord_fDeliveryDate" title="Delivery Date" />
+            <select class="mfg-date-input" id="ord_fStatus" style="width:110px;">
+              <option value="">All Status</option>
+              <option value="Yes">Delivered</option>
+              <option value="No">Pending</option>
+            </select>
+            <input class="mfg-date-input" type="date" id="ord_fOrderedDate" title="Ordered Date" />
+            <button class="btn-clear-filter" id="ord_clearFilter">✕ Clear</button>
+          </div>
+
+          <div class="table-wrap" style="border-radius:0 0 16px 16px;">
+            <table class="master-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Order ID</th>
+                  <th>Ordered Date</th>
+                  <th>Customer</th>
+                  <th>Mobile</th>
+                  <th>Products</th>
+                  <th>Price (₹)</th>
+                  <th>Advance (₹)</th>
+                  <th>Balance (₹)</th>
+                  <th>Delivery Date</th>
+                  <th>Delivery By</th>
+                  <th>Status</th>
+                  <th>Cancelled</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ord_tbody">
+                <tr class="empty-row"><td colspan="14">No orders yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+      <!-- /records col -->
+
+    </div><!-- /ord-layout -->
+
+  </section>
+  <!-- /tab-orders -->
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TAB 2: DAILY CUSTOMERS
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="tab-panel" id="tab-dailycustomers" role="tabpanel">
+
+    <!-- Report Quick-links -->
+    <div class="ord-report-bar">
+      <button class="ord-report-btn" id="dc_rptDaily">📅 Daily Delivery Report</button>
+      <button class="ord-report-btn" id="dc_rptCustomer">🧑 Customer-wise Report</button>
+      <button class="ord-report-btn" id="dc_rptProduct">📦 Product-wise Report</button>
+      <button class="ord-report-btn" id="dc_rptRevDaily">💰 Daily Revenue</button>
+      <button class="ord-report-btn" id="dc_rptRevMonthly">📆 Monthly Revenue</button>
+      <button class="ord-report-btn ord-report-clear hidden" id="dc_rptClear">✕ Clear Filter</button>
+    </div>
+
+    <div class="ord-layout">
+
+      <!-- ════ LEFT: DAILY CUSTOMER ENTRY FORM ════ -->
+      <div class="ord-form-col">
+        <div class="ord-form-card">
+
+          <div class="ord-form-header">
+            <div class="ord-form-title" style="border-left-color:#009688;">➕ New Daily Delivery</div>
+            <span class="ord-edit-badge" id="dc_editBadge">✏️ Editing</span>
+          </div>
+
+          <div class="ord-form-body" id="dc_formBody">
+
+            <div class="mfg-sec-heading">📋 Delivery Details</div>
+
+            <div class="mfg-two-col">
+              <!-- 1. Date of Entry -->
+              <div class="form-field">
+                <label class="form-label" for="dc_dateOfEntry">Date of Entry <span class="req">*</span></label>
+                <input class="form-input" type="date" id="dc_dateOfEntry" />
+              </div>
+              <!-- 5. Delivery Time -->
+              <div class="form-field">
+                <label class="form-label" for="dc_deliveryTime">Delivery Time</label>
+                <input class="form-input" type="time" id="dc_deliveryTime" />
+              </div>
+            </div>
+
+            <!-- 2. Customer Name -->
+            <div class="form-field">
+              <label class="form-label" for="dc_customerName">Customer Name <span class="req">*</span></label>
+              <input class="form-input" type="text" id="dc_customerName" placeholder="Enter customer name" />
+            </div>
+
+            <!-- 6. Delivery Address -->
+            <div class="form-field">
+              <label class="form-label" for="dc_deliveryAddress">Delivery Address</label>
+              <input class="form-input" type="text" id="dc_deliveryAddress" placeholder="Delivery address" />
+            </div>
+
+            <div class="mfg-sec-heading">📦 Product &amp; Quantity</div>
+
+            <!-- 3. Product Delivered -->
+            <div class="form-field">
+              <label class="form-label" for="dc_product">Product Delivered <span class="req">*</span></label>
+              <select class="form-input" id="dc_product">
+                <option value="">-- Select Product --</option>
+              </select>
+            </div>
+
+            <!-- 4. Quantity + Unit -->
+            <div class="mfg-two-col">
+              <div class="form-field">
+                <label class="form-label" for="dc_qty">Quantity <span class="req">*</span></label>
+                <input class="form-input" type="number" id="dc_qty" min="0.001" step="0.001" placeholder="e.g. 2" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="dc_unit">Unit <span class="req">*</span></label>
+                <select class="form-input" id="dc_unit">
+                  <option value="">-- Unit --</option>
+                  <option value="Kg">Kg</option>
+                  <option value="Grams">Grams</option>
+                  <option value="Litres">Litres</option>
+                  <option value="Millilitres">Millilitres</option>
+                  <option value="Pieces">Pieces</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mfg-sec-heading">💰 Pricing</div>
+
+            <!-- 9. Product Price (manual entry — wholesale rate) -->
+            <div class="form-field">
+              <label class="form-label" for="dc_productPrice">Product Price (₹) <span class="req">*</span></label>
+              <input class="form-input" type="number" id="dc_productPrice" min="0" step="0.01" placeholder="Wholesale rate — enter manually" />
+              <span style="font-size:0.78rem;font-weight:700;color:#009688;margin-top:2px;display:block;">ℹ️ Enter wholesale rate manually (not fetched from Master)</span>
+            </div>
+
+            <!-- 10. Order Value (auto-calculated) -->
+            <div class="form-field">
+              <label class="form-label">Order Value (Auto-calculated)</label>
+              <div class="ord-balance-display dc-ordervalue-display" id="dc_orderValueDisplay">₹ --</div>
+            </div>
+
+            <div class="mfg-sec-heading">🚚 Delivery Person &amp; Quality</div>
+
+            <!-- 7. Delivery Person -->
+            <div class="form-field">
+              <label class="form-label" for="dc_deliveryPerson">Delivery Person</label>
+              <select class="form-input" id="dc_deliveryPerson">
+                <option value="">-- Select Delivery Person --</option>
+              </select>
+            </div>
+
+            <!-- 8. Quality Test -->
+            <div class="form-field">
+              <label class="form-label" for="dc_qualityTest">Quality Test</label>
+              <select class="form-input" id="dc_qualityTest">
+                <option value="">-- Select --</option>
+                <option value="Passed">✅ Passed</option>
+                <option value="Failed">❌ Failed</option>
+                <option value="Pending">⏳ Pending</option>
+                <option value="Not Required">— Not Required</option>
+              </select>
+            </div>
+
+          </div><!-- /dc_formBody -->
+
+          <!-- Validation msg -->
+          <div class="ord-validation-msg hidden" id="dc_validationMsg"></div>
+
+          <!-- Actions -->
+          <div class="mfg-form-actions">
+            <button class="btn-save" id="dc_saveBtn">💾 Save Record</button>
+            <button class="btn-cancel" id="dc_clearBtn">🔄 Clear</button>
+          </div>
+
+        </div>
+      </div>
+      <!-- /form col -->
+
+      <!-- ════ RIGHT: DAILY CUSTOMER RECORDS TABLE ════ -->
+      <div class="ord-records-col">
+        <div class="mfg-records-card">
+
+          <div class="mfg-records-header">
+            <span class="mfg-records-title">📋 Daily Delivery Records</span>
+            <span class="mfg-count-badge" id="dc_countBadge">0 records</span>
+            <input class="panel-search" type="search" id="dc_search" placeholder="🔍 Search…" style="width:160px;height:38px;" />
+          </div>
+
+          <!-- Filters -->
+          <div class="ord-filter-row">
+            <input class="mfg-date-input" type="date" id="dc_fDate" title="Date of Entry" />
+            <input class="mfg-date-input" type="text" id="dc_fCustomer" placeholder="Customer" style="flex:1;min-width:100px;" />
+            <select class="mfg-date-input" id="dc_fDeliveryPerson" style="flex:1;min-width:120px;">
+              <option value="">All Persons</option>
+            </select>
+            <select class="mfg-date-input" id="dc_fProduct" style="flex:1;min-width:120px;">
+              <option value="">All Products</option>
+            </select>
+            <button class="btn-clear-filter" id="dc_clearFilter">✕ Clear</button>
+          </div>
+
+          <div class="table-wrap" style="border-radius:0 0 16px 16px;">
+            <table class="master-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>DC ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Qty &amp; Unit</th>
+                  <th>Price (₹)</th>
+                  <th>Order Value (₹)</th>
+                  <th>Delivery Person</th>
+                  <th>Quality</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dc_tbody">
+                <tr class="empty-row"><td colspan="11">No records yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+      <!-- /records col -->
+
+    </div><!-- /ord-layout -->
+
+  </section>
+  <!-- /tab-dailycustomers -->
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- ══════════ ORDER VIEW MODAL ══════════ -->
+<div class="modal-bg hidden" id="ord_viewModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box" style="max-width:640px;">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title">👁️ View Order</h2>
+      <button class="btn-modal-x" id="ord_viewClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="ord_viewBody" style="display:block;grid-template-columns:1fr;overflow-y:auto;max-height:70vh;"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="ord_viewCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ORDER DELETE MODAL ══════════ -->
+<div class="modal-bg hidden" id="ord_deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Order?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="ord_deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel" id="ord_deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DC VIEW MODAL ══════════ -->
+<div class="modal-bg hidden" id="dc_viewModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box" style="max-width:600px;">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title">👁️ View Daily Customer Record</h2>
+      <button class="btn-modal-x" id="dc_viewClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="dc_viewBody" style="display:block;grid-template-columns:1fr;overflow-y:auto;max-height:70vh;"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="dc_viewCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DC DELETE MODAL ══════════ -->
+<div class="modal-bg hidden" id="dc_deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Record?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="dc_deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel" id="dc_deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ REPORT MODAL ══════════ -->
+<div class="modal-bg hidden" id="ord_reportModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box" style="max-width:820px;">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title" id="ord_reportTitle">📊 Report</h2>
+      <button class="btn-modal-x" id="ord_reportClose" aria-label="Close">✕</button>
+    </div>
+    <div style="padding:20px;overflow-y:auto;max-height:75vh;" id="ord_reportBody"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="ord_reportCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

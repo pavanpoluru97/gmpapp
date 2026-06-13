@@ -1,0 +1,223 @@
+/* ================================================================
+   GoldenDairyProducts — employee.css
+   Only for employee.html — does NOT touch any other CSS file.
+   Reuses existing masters.css class names where possible.
+================================================================ */
+
+/* ── Two-column layout (mirrors mfg-layout) ─────────────────── */
+.emp-layout {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1060px) {
+  .emp-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ──────────────────────────────────────────────── */
+.emp-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Form header ────────────────────────────────────────────── */
+.emp-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fffbf0;
+  border-bottom: 2px solid #f0f0f0;
+}
+.emp-form-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #f5a623;
+  padding-left: 10px;
+}
+.emp-edit-badge {
+  background: #fff3cd;
+  border: 1.5px solid #f5c842;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+}
+
+/* ── Form body ──────────────────────────────────────────────── */
+.emp-form-body {
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Employee name select + refresh button row ──────────────── */
+.emp-select-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.emp-select-wrap .form-input {
+  flex: 1;
+}
+.emp-refresh-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e8f4fd;
+  color: #1565c0;
+  font-size: 1rem;
+  border: 2px solid #90caf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.emp-refresh-btn:hover { background: #bbdefb; transform: scale(1.08); }
+.emp-refresh-btn.spinning { animation: empSpin 0.7s linear infinite; }
+@keyframes empSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ── Attendance radio grid ──────────────────────────────────── */
+.emp-attendance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .emp-attendance-grid { grid-template-columns: 1fr; }
+}
+
+.emp-att-option {
+  display: block;
+  cursor: pointer;
+}
+.emp-att-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.emp-att-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #555;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+  cursor: pointer;
+}
+.emp-att-btn:hover {
+  border-color: #f5a623;
+  background: #fffbf0;
+  color: #b55a00;
+  transform: translateY(-1px);
+}
+.emp-att-option input[type="radio"]:checked + .emp-att-btn {
+  background: #f5a623;
+  border-color: #f5a623;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(245,166,35,0.3);
+}
+
+/* ── Star rating ────────────────────────────────────────────── */
+.emp-star-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.emp-star {
+  font-size: 2rem;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: color 0.12s, transform 0.1s;
+  line-height: 1;
+  user-select: none;
+}
+.emp-star:hover,
+.emp-star.hovered { color: #f5a623; transform: scale(1.15); }
+.emp-star.selected { color: #f5a623; }
+.emp-star-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* ── Form actions ───────────────────────────────────────────── */
+.emp-form-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 2px solid #f0f0f0;
+  background: #fafafa;
+  justify-content: flex-end;
+}
+
+/* ── Records card ───────────────────────────────────────────── */
+.emp-records-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.emp-records-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fffbf0;
+  flex-wrap: wrap;
+}
+.emp-records-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ── Attendance badge in table ──────────────────────────────── */
+.att-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.att-present  { background: #d4edda; color: #155724; }
+.att-absent   { background: #f8d7da; color: #721c24; }
+.att-half     { background: #fff3cd; color: #856404; }
+
+/* ── Star display in table ──────────────────────────────────── */
+.star-display {
+  color: #f5a623;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.star-display .empty-star { color: #e0e0e0; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .emp-form-actions  { flex-direction: column; }
+  .emp-records-header { flex-direction: column; align-items: stretch; }
+  .mfg-filter-row   { flex-direction: column; align-items: stretch; }
+}

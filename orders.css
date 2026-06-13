@@ -1,0 +1,347 @@
+/* ================================================================
+   GoldenDairyProducts — orders.css
+   ONLY for orders.html — does NOT touch any other CSS file.
+   Mirrors manufacturing.css / sales.css layout conventions.
+================================================================ */
+
+/* ── Two-column layout (form left, records right) ───────────── */
+.ord-layout {
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1080px) {
+  .ord-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form column ────────────────────────────────────────────── */
+.ord-form-col { min-width: 0; }
+
+/* ── Form card ──────────────────────────────────────────────── */
+.ord-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Form header ────────────────────────────────────────────── */
+.ord-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #f0faf8;
+  border-bottom: 2px solid #f0f0f0;
+}
+.ord-form-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #009688;
+  padding-left: 10px;
+}
+.ord-edit-badge {
+  background: #fff3cd;
+  border: 1.5px solid #f5c842;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  display: none;
+}
+.ord-edit-badge.visible { display: inline-block; }
+
+/* ── Form body ──────────────────────────────────────────────── */
+.ord-form-body {
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Textarea ───────────────────────────────────────────────── */
+.ord-form-body textarea.form-input {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+/* ── Read-only field ────────────────────────────────────────── */
+.ord-readonly {
+  background: #f5f5f5 !important;
+  color: #888 !important;
+  cursor: not-allowed;
+  border-style: dashed !important;
+}
+
+/* ── Balance payment display ────────────────────────────────── */
+.ord-balance-display {
+  height: 46px;
+  border: 2px dashed #009688;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #00695c;
+  background: #f0faf8;
+  letter-spacing: 0.5px;
+}
+.ord-balance-display.negative {
+  color: #c62828;
+  background: #fff5f5;
+  border-color: #c62828;
+}
+
+/* ── Daily Customer order value display ─────────────────────── */
+.dc-ordervalue-display {
+  border-color: #1565c0;
+  color: #0d3e91;
+  background: #e8f4fd;
+}
+
+/* ── Product rows (multi-product in Order form) ─────────────── */
+.ord-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ord-product-row {
+  background: #f7fffe;
+  border: 1.5px solid #b2dfdb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.ord-product-row-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.ord-product-row-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 500px) {
+  .ord-product-row-bottom { grid-template-columns: 1fr; }
+}
+
+.btn-remove-product-row {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fadadd;
+  color: #c62828;
+  font-size: 0.9rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: background 0.15s, transform 0.12s;
+}
+.btn-remove-product-row:hover { background: #f5c6cb; transform: scale(1.1); }
+
+.ord-add-product-btn {
+  align-self: flex-start;
+  height: 38px;
+  background: #e0f2f1;
+  border: 2px dashed #009688;
+  border-radius: 10px;
+  color: #006B5F;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 0 16px;
+  transition: background 0.15s, transform 0.12s;
+}
+.ord-add-product-btn:hover { background: #b2dfdb; transform: translateY(-1px); }
+
+/* ── Validation message ─────────────────────────────────────── */
+.ord-validation-msg {
+  margin: 0 20px 4px;
+  padding: 10px 14px;
+  background: #fff5f5;
+  border: 1.5px solid #f5c6c6;
+  border-radius: 10px;
+  color: #c62828;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.ord-validation-msg.hidden { display: none; }
+
+/* ── Records column ─────────────────────────────────────────── */
+.ord-records-col { min-width: 0; }
+
+/* ── Filter row ─────────────────────────────────────────────── */
+.ord-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* ── Report quick-link bar ──────────────────────────────────── */
+.ord-report-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ord-report-btn {
+  height: 36px;
+  padding: 0 14px;
+  background: #e0f2f1;
+  border: 1.5px solid #80cbc4;
+  border-radius: 10px;
+  color: #00695c;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+}
+.ord-report-btn:hover {
+  background: #b2dfdb;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,150,136,0.2);
+}
+.ord-report-btn.active {
+  background: #009688;
+  border-color: #009688;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,150,136,0.3);
+}
+.ord-report-clear {
+  background: #fadadd;
+  border-color: #f5c6c6;
+  color: #c62828;
+}
+.ord-report-clear:hover { background: #f5c6cb; }
+
+/* ── Delivery status badge ──────────────────────────────────── */
+.ord-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ord-status-yes { background: #d4edda; color: #155724; }
+.ord-status-no  { background: #fff3cd; color: #856404; }
+
+/* ── Quality badge ──────────────────────────────────────────── */
+.dc-quality-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; }
+.dc-q-passed { background: #d4edda; color: #155724; }
+.dc-q-failed { background: #fadadd; color: #721c24; }
+.dc-q-pending { background: #fff3cd; color: #856404; }
+.dc-q-na { background: #f0f0f0; color: #555; }
+
+/* ── Balance cell in table ──────────────────────────────────── */
+.ord-balance-cell { font-weight: 900; color: #00695c; white-space: nowrap; }
+.ord-balance-cell.negative { color: #c62828; }
+
+/* ── View modal detail rows ─────────────────────────────────── */
+.ord-view-section {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.ord-view-section:last-child { border-bottom: none; margin-bottom: 0; }
+.ord-view-section-title {
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #009688;
+  margin-bottom: 10px;
+}
+.ord-view-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+.ord-view-label { font-weight: 700; color: #666; }
+.ord-view-value { font-weight: 800; color: #1a1a1a; }
+
+/* ── Report modal table ─────────────────────────────────────── */
+.ord-report-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ord-report-table thead tr { background: #009688; }
+.ord-report-table thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 800;
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.ord-report-table tbody tr { border-bottom: 1px solid #f0f0f0; }
+.ord-report-table tbody tr:last-child { border-bottom: none; }
+.ord-report-table tbody tr:hover { background: #f0faf8; }
+.ord-report-table tbody td { padding: 10px 12px; color: #2c2c2c; font-weight: 600; }
+.ord-report-table tfoot tr { background: #e0f2f1; }
+.ord-report-table tfoot td { padding: 10px 12px; font-weight: 900; color: #00695c; }
+
+.ord-report-summary {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ord-summary-card {
+  background: #e0f2f1;
+  border: 1.5px solid #80cbc4;
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-width: 130px;
+}
+.ord-summary-card-label { font-size: 0.75rem; font-weight: 800; color: #00695c; text-transform: uppercase; }
+.ord-summary-card-val { font-size: 1.4rem; font-weight: 900; color: #00695c; }
+
+/* ── Product tag chip (in table cell) ──────────────────────── */
+.ord-product-chip {
+  display: inline-block;
+  background: #e0f2f1;
+  border: 1px solid #80cbc4;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #00695c;
+  margin: 1px 2px;
+  white-space: nowrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mfg-form-actions { flex-direction: column; }
+  .ord-form-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ord-report-bar { gap: 6px; }
+  .ord-report-btn { font-size: 0.78rem; padding: 0 10px; }
+  .ord-view-row { grid-template-columns: 1fr; gap: 2px; margin-bottom: 10px; }
+  .ord-view-label { color: #009688; font-size: 0.78rem; }
+}
+
+.ord-cancel-yes { background: #fde0dc; color: #b71c1c; font-weight: 800; }
+.ord-cancel-no  { background: #f5f5f5; color: #757575; }

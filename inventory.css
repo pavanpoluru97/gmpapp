@@ -1,0 +1,336 @@
+/* ================================================================
+   GoldenDairyProducts — inventory.css
+   Only for inventory.html — does NOT touch any other CSS file
+================================================================ */
+
+/* ── Overall layout: stacked (selector top, grid bottom) ────── */
+.inv-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Selector card ───────────────────────────────────────────── */
+.inv-selector-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Selector header ─────────────────────────────────────────── */
+.inv-selector-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #f0f4ff;
+  border-bottom: 2px solid #e0e8ff;
+  flex-wrap: wrap;
+}
+.inv-selector-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #7952B3;
+  padding-left: 10px;
+}
+.inv-selector-note {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #666;
+}
+
+/* ── Selector body ───────────────────────────────────────────── */
+.inv-selector-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Date + Time row ─────────────────────────────────────────── */
+.inv-dt-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.inv-dt-wrap .form-field {
+  flex: 0 0 auto;
+  min-width: 180px;
+  margin: 0;
+}
+.inv-dt-wrap .form-field input {
+  height: 44px;
+}
+
+/* ── As-of display badge ─────────────────────────────────────── */
+.inv-as-of-display {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  background: #E2D9F3;
+  border: 2px solid #7952B3;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #4a1e8a;
+  white-space: nowrap;
+  min-width: 200px;
+  justify-content: center;
+}
+
+/* ── Info note ───────────────────────────────────────────────── */
+.inv-note {
+  background: #f0f4ff;
+  border: 1.5px solid #c5d3f8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #3a4e8a;
+  line-height: 1.5;
+}
+
+/* ── Grid card ───────────────────────────────────────────────── */
+.inv-grid-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Grid header ─────────────────────────────────────────────── */
+.inv-grid-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f3f0fa;
+  border-bottom: 2px solid #e8e0f5;
+  flex-wrap: wrap;
+}
+.inv-grid-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #7952B3;
+  padding-left: 10px;
+  flex: 1 1 auto;
+}
+.inv-grid-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #777;
+}
+.inv-loading-badge {
+  background: #fff3cd;
+  border: 1.5px solid #f5c842;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  animation: pulse 1s infinite;
+}
+.inv-loading-badge.hidden { display: none; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Summary strip ───────────────────────────────────────────── */
+.inv-summary-strip {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fafafa;
+  flex-wrap: wrap;
+}
+.inv-summary-item {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-right: 1px solid #f0f0f0;
+  gap: 2px;
+}
+.inv-summary-item:last-child { border-right: none; }
+.inv-summary-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.inv-summary-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #1a1a1a;
+}
+.inv-val-good  { color: #2e7d32; }
+.inv-val-warn  { color: #c62828; }
+.inv-source-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #7952B3;
+}
+
+/* ── Table wrap ──────────────────────────────────────────────── */
+.inv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.inv-table-wrap.hidden { display: none; }
+
+/* ── Inventory table ─────────────────────────────────────────── */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.inv-table thead tr {
+  background: #7952B3;
+}
+.inv-table thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 800;
+  color: #fff;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.inv-table thead th:first-child { border-radius: 0; }
+.inv-table thead th:last-child  { border-radius: 0; }
+.inv-th-right { text-align: right !important; }
+.inv-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.12s;
+}
+.inv-table tbody tr:last-child { border-bottom: none; }
+.inv-table tbody tr:hover { background: #f8f4ff; }
+.inv-table tbody td {
+  padding: 12px 16px;
+  color: #2c2c2c;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* ── Row number cell ─────────────────────────────────────────── */
+.inv-td-num {
+  color: #aaa;
+  font-weight: 700;
+  font-size: 0.82rem;
+  width: 40px;
+}
+
+/* ── Raw material name cell ──────────────────────────────────── */
+.inv-td-name {
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+/* ── Quantity cell ───────────────────────────────────────────── */
+.inv-td-qty {
+  text-align: right;
+  font-weight: 900;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.inv-td-qty.qty-positive { color: #2e7d32; }
+.inv-td-qty.qty-zero     { color: #9e9e9e; }
+.inv-td-qty.qty-negative { color: #c62828; }
+
+/* ── Unit cell ───────────────────────────────────────────────── */
+.inv-td-unit {
+  color: #666;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* ── Status badge cell ───────────────────────────────────────── */
+.inv-td-status {
+  white-space: nowrap;
+}
+.inv-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.inv-badge-good     { background: #d4edda; color: #155724; }
+.inv-badge-low      { background: #fff3cd; color: #856404; }
+.inv-badge-zero     { background: #e9ecef; color: #6c757d; }
+.inv-badge-negative { background: #f8d7da; color: #721c24; }
+
+/* ── Empty row ───────────────────────────────────────────────── */
+.inv-empty-row td {
+  text-align: center;
+  padding: 48px 16px;
+  color: #aaa;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ── Placeholder (before first calculation) ──────────────────── */
+.inv-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 10px;
+}
+.inv-placeholder.hidden { display: none; }
+.inv-placeholder-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+.inv-placeholder-text {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #555;
+  text-align: center;
+}
+.inv-placeholder-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #aaa;
+  text-align: center;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .inv-dt-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inv-dt-wrap .form-field {
+    min-width: 0;
+    width: 100%;
+  }
+  .inv-as-of-display {
+    min-width: 0;
+    width: 100%;
+  }
+  .inv-summary-strip {
+    flex-wrap: wrap;
+  }
+  .inv-summary-item {
+    flex: 1 1 50%;
+  }
+  .inv-table { font-size: 0.82rem; }
+  .inv-table thead th, .inv-table tbody td {
+    padding: 10px 10px;
+  }
+}

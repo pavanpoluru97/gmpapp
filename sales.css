@@ -1,0 +1,141 @@
+/* ================================================================
+   GoldenDairyProducts — sales.css
+   ONLY for sales.html — does NOT touch any other CSS file.
+   Mirrors manufacturing.css layout conventions.
+================================================================ */
+
+/* ── Two-column layout (form left, records right) ───────────── */
+.sales-layout {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1060px) {
+  .sales-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ──────────────────────────────────────────────── */
+.sales-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Form header ────────────────────────────────────────────── */
+.sales-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff8fb;
+  border-bottom: 2px solid #f0f0f0;
+}
+.sales-form-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #e53935;
+  padding-left: 10px;
+}
+.sales-edit-badge {
+  background: #fff3cd;
+  border: 1.5px solid #f5c842;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  display: none;
+}
+.sales-edit-badge.visible { display: inline-block; }
+
+/* ── Form body ──────────────────────────────────────────────── */
+.sales-form-body {
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Read-only price field ──────────────────────────────────── */
+.sales-readonly {
+  background: #f5f5f5 !important;
+  color: #888 !important;
+  cursor: not-allowed;
+  border-style: dashed !important;
+}
+
+/* ── Master price hint line ─────────────────────────────────── */
+.sales-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1565c0;
+  margin-top: -6px;
+  display: block;
+  min-height: 18px;
+}
+
+/* ── Auto-calculated sale price display box ─────────────────── */
+.sales-price-display {
+  height: 46px;
+  border: 2px dashed #e53935;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #1a5c2a;
+  background: #f0fff4;
+  letter-spacing: 0.5px;
+}
+.sales-price-display.error {
+  color: #c62828;
+  background: #fff5f5;
+  border-color: #c62828;
+}
+
+/* ── Validation message bar ─────────────────────────────────── */
+.sales-validation-msg {
+  margin: 0 20px 4px;
+  padding: 10px 14px;
+  background: #fff5f5;
+  border: 1.5px solid #f5c6c6;
+  border-radius: 10px;
+  color: #c62828;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.sales-validation-msg.hidden { display: none; }
+
+/* ── Records column card ────────────────────────────────────── */
+.sales-records-col {
+  min-width: 0;
+}
+
+/* ── Payment mode badge ─────────────────────────────────────── */
+.pay-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pay-cash { background: #d4edda; color: #155724; }
+.pay-upi  { background: #cce5ff; color: #004085; }
+
+/* ── Sale price in table ────────────────────────────────────── */
+.sale-price-cell {
+  font-weight: 900;
+  color: #1a5c2a;
+  white-space: nowrap;
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mfg-form-actions  { flex-direction: column; }
+  .sales-form-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

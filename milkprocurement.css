@@ -1,0 +1,303 @@
+/* ================================================================
+   GoldenDairyProducts — milkprocurement.css
+   Only for milkprocurement.html
+================================================================ */
+
+/* ── Two-column layout ──────────────────────────────────────── */
+.mp-layout {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .mp-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Form card ──────────────────────────────────────────────── */
+.mp-form-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Section tab bar ────────────────────────────────────────── */
+.mp-section-tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  background: #fffbf0;
+  border-bottom: 2px solid #f0f0f0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.mp-section-tabs::-webkit-scrollbar { height: 3px; }
+.mp-section-tabs::-webkit-scrollbar-thumb { background: #f5a623; border-radius: 3px; }
+
+.mp-sec-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #888;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 12px 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -2px;
+}
+.mp-sec-btn:hover { color: #b55a00; }
+.mp-sec-btn.active {
+  color: #f5a623;
+  border-bottom-color: #f5a623;
+}
+
+/* ── Section panels ─────────────────────────────────────────── */
+.mp-section        { display: none; padding: 16px 20px 4px; }
+.mp-section.active { display: block; animation: fadeUp 0.2s ease; }
+
+.mp-sec-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  border-left: 4px solid #f5a623;
+  padding-left: 10px;
+  margin-bottom: 4px;
+}
+
+/* ── Two-col within form ────────────────────────────────────── */
+.mp-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 480px) { .mp-two-col { grid-template-columns: 1fr; } }
+
+/* ── Quantity row (input + unit toggle side-by-side) ─────────── */
+.mp-qty-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+.mp-unit-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+.mp-unit-btn {
+  background: #f0f0f0;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  color: #555;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.mp-unit-btn.active {
+  background: #f5a623;
+  border-color: #f5a623;
+  color: #fff;
+}
+
+/* ── Auto-calc display ──────────────────────────────────────── */
+.mp-calc-display {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fffbf0;
+  border: 2px dashed #f5a623;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.mp-calc-primary {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #1a1a1a;
+}
+.mp-calc-secondary {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #888;
+}
+
+/* ── Milk marks box ─────────────────────────────────────────── */
+.mp-marks-box {
+  background: #fff8e1;
+  border: 2px solid #f5a623;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  text-align: center;
+}
+.mp-marks-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #b55a00;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.mp-marks-value {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1;
+}
+.mp-marks-breakdown {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #888;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ── Difference box ─────────────────────────────────────────── */
+.mp-diff-box {
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  text-align: center;
+}
+.mp-diff-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.mp-diff-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1;
+}
+.mp-diff-status {
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-top: 4px;
+  border-radius: 20px;
+  display: inline-block;
+  padding: 2px 14px;
+}
+.mp-diff-status.gain       { background: #d4edda; color: #155724; }
+.mp-diff-status.loss       { background: #f8d7da; color: #721c24; }
+.mp-diff-status.balanced   { background: #d1ecf1; color: #0c5460; }
+.mp-diff-formula {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #aaa;
+  margin-top: 6px;
+}
+
+/* ── Read-only note ─────────────────────────────────────────── */
+.mp-readonly-note {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #888;
+  margin: 10px 0 4px;
+}
+.mp-readonly-formula {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+/* ── Left over box ──────────────────────────────────────────── */
+.mp-leftover-box {
+  background: #e8f4fd;
+  border: 2px solid #1565c0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 8px;
+}
+.mp-leftover-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(21,101,192,0.15);
+}
+.mp-leftover-row:last-child { border-bottom: none; }
+.mp-leftover-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0c5460;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.mp-leftover-val {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #1565c0;
+}
+
+/* ── Form actions ───────────────────────────────────────────── */
+.mp-form-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 2px solid #f0f0f0;
+  background: #fafafa;
+  justify-content: flex-end;
+}
+
+/* ── Records card ───────────────────────────────────────────── */
+.mp-records-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.mp-records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fffbf0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mp-records-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1a1a1a;
+}
+
+/* ── Marks badge in table ───────────────────────────────────── */
+.marks-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.marks-high   { background: #d4edda; color: #155724; }
+.marks-mid    { background: #fff3cd; color: #856404; }
+.marks-low    { background: #f8d7da; color: #721c24; }
+.marks-zero   { background: #f0f0f0; color: #888; }
+
+/* ── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mp-form-actions { flex-direction: column; }
+  .mp-records-header { flex-direction: column; align-items: stretch; }
+  .mp-records-header input { width: 100% !important; }
+}

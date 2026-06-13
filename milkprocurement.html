@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Milk Procurement</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="milkprocurement.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">🥛</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Milk Procurement</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="masters-main">
+
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">🥛</span>
+    <div>
+      <div class="masters-heading-title">Milk Procurement</div>
+      <div class="masters-heading-sub">Record daily milk collection details</div>
+    </div>
+  </div>
+
+  <!-- ══ TWO-COLUMN LAYOUT: form left, records right ══ -->
+  <div class="mp-layout">
+
+    <!-- LEFT: Entry Form -->
+    <div class="mp-form-col">
+      <div class="mp-form-card">
+
+        <!-- Section tabs -->
+        <div class="mp-section-tabs" id="mpSectionTabs">
+          <button class="mp-sec-btn active" data-sec="date">📅 Date</button>
+          <button class="mp-sec-btn" data-sec="shift">🌤️ Shift</button>
+          <button class="mp-sec-btn" data-sec="procured">🥛 Procured</button>
+          <button class="mp-sec-btn" data-sec="separator">⚙️ Separator</button>
+          <button class="mp-sec-btn" data-sec="leftover">🪣 Left Over</button>
+        </div>
+
+        <!-- ── SECTION 1: DATE ── -->
+        <div class="mp-section active" id="mpsec-date">
+          <div class="mp-sec-title">📅 Procurement Date</div>
+          <div class="form-field form-field-full" style="margin-top:12px;">
+            <label class="form-label" for="mp_date">Procurement Date <span class="req">*</span></label>
+            <input class="form-input" type="date" id="mp_date" />
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: SHIFT ── -->
+        <div class="mp-section" id="mpsec-shift">
+          <div class="mp-sec-title">🌤️ Shift</div>
+          <div class="form-field form-field-full" style="margin-top:12px;">
+            <label class="form-label" for="mp_shift">Shift <span class="req">*</span></label>
+            <select class="form-input" id="mp_shift">
+              <option value="">-- Select Shift --</option>
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: MILK PROCURED ── -->
+        <div class="mp-section" id="mpsec-procured">
+          <div class="mp-sec-title">🥛 Milk Procured</div>
+
+          <!-- Type -->
+          <div class="form-field form-field-full" style="margin-top:12px;">
+            <label class="form-label" for="mp_type">Type <span class="req">*</span></label>
+            <select class="form-input" id="mp_type">
+              <option value="">-- Select Type --</option>
+            </select>
+          </div>
+
+          <!-- Quantity + unit toggle -->
+          <div class="mp-qty-row">
+            <div class="form-field" style="flex:1;">
+              <label class="form-label" for="mp_qty">Quantity <span class="req">*</span></label>
+              <input class="form-input" type="number" id="mp_qty" min="0" step="0.01" placeholder="Enter quantity" />
+            </div>
+            <div class="mp-unit-toggle" id="mp_qty_unit_toggle">
+              <button class="mp-unit-btn active" data-unit="Kg">Kg</button>
+              <button class="mp-unit-btn" data-unit="Litre">Litre</button>
+            </div>
+          </div>
+
+          <!-- Auto-calc display -->
+          <div class="mp-calc-display" id="mp_qty_calc">
+            <span class="mp-calc-primary" id="mp_qty_primary">— Kg</span>
+            <span class="mp-calc-secondary" id="mp_qty_secondary">— Litres</span>
+          </div>
+
+          <!-- Visual Check + Smell -->
+          <div class="mp-two-col">
+            <div class="form-field">
+              <label class="form-label" for="mp_visual">Visual Check <span class="req">*</span></label>
+              <select class="form-input" id="mp_visual">
+                <option value="">-- Select --</option>
+                <option value="OK">OK</option>
+                <option value="Not OK">Not OK</option>
+                <option value="Bad">Bad</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="mp_smell">Smell <span class="req">*</span></label>
+              <select class="form-input" id="mp_smell">
+                <option value="">-- Select --</option>
+                <option value="OK">OK</option>
+                <option value="Not OK">Not OK</option>
+                <option value="Bad">Bad</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Fat + SNF -->
+          <div class="mp-two-col">
+            <div class="form-field">
+              <label class="form-label" for="mp_fat">Fat % <span class="req">*</span></label>
+              <input class="form-input" type="number" id="mp_fat" min="0" step="0.01" placeholder="e.g. 5.8" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="mp_snf">SNF % <span class="req">*</span></label>
+              <input class="form-input" type="number" id="mp_snf" min="0" step="0.01" placeholder="e.g. 8.4" />
+            </div>
+          </div>
+
+          <!-- Milk Marks (auto-calculated) -->
+          <div class="mp-marks-box" id="mp_marks_box">
+            <div class="mp-marks-label">🏅 Milk Marks (Auto Calculated)</div>
+            <div class="mp-marks-value" id="mp_marks_value">—</div>
+            <div class="mp-marks-breakdown" id="mp_marks_breakdown"></div>
+          </div>
+
+        </div>
+
+        <!-- ── SECTION 4: MILK TO SEPARATOR ── -->
+        <div class="mp-section" id="mpsec-separator">
+          <div class="mp-sec-title">⚙️ Milk To Separator</div>
+
+          <!-- Milk to Machine -->
+          <div class="mp-qty-row" style="margin-top:12px;">
+            <div class="form-field" style="flex:1;">
+              <label class="form-label" for="mp_tomachine">Milk To Machine <span class="req">*</span></label>
+              <input class="form-input" type="number" id="mp_tomachine" min="0" step="0.01" placeholder="Enter quantity" />
+            </div>
+            <div class="mp-unit-toggle" id="mp_tomachine_unit_toggle">
+              <button class="mp-unit-btn active" data-unit="Kg">Kg</button>
+              <button class="mp-unit-btn" data-unit="Litre">Litre</button>
+            </div>
+          </div>
+          <div class="mp-calc-display" id="mp_tomachine_calc">
+            <span class="mp-calc-primary" id="mp_tomachine_primary">— Kg</span>
+            <span class="mp-calc-secondary" id="mp_tomachine_secondary">— Litres</span>
+          </div>
+
+          <!-- Cream Quantity -->
+          <div class="form-field form-field-full" style="margin-top:10px;">
+            <label class="form-label" for="mp_cream">Cream Quantity (Kg) <span class="req">*</span></label>
+            <input class="form-input" type="number" id="mp_cream" min="0" step="0.001" placeholder="e.g. 8.978" />
+          </div>
+
+          <!-- Skimmed Milk -->
+          <div class="form-field form-field-full" style="margin-top:10px;">
+            <label class="form-label" for="mp_skimmed">Skimmed Milk (Kg) <span class="req">*</span></label>
+            <input class="form-input" type="number" id="mp_skimmed" min="0" step="0.01" placeholder="Enter Kg" />
+          </div>
+          <div class="mp-calc-display" id="mp_skimmed_calc">
+            <span class="mp-calc-primary" id="mp_skimmed_primary">— Kg</span>
+            <span class="mp-calc-secondary" id="mp_skimmed_secondary">— Litres</span>
+          </div>
+
+          <!-- Difference (auto-calculated) -->
+          <div class="mp-diff-box" id="mp_diff_box">
+            <div class="mp-diff-label">⚖️ Difference (Auto Calculated)</div>
+            <div class="mp-diff-value" id="mp_diff_value">—</div>
+            <div class="mp-diff-status" id="mp_diff_status"></div>
+            <div class="mp-diff-formula">Milk To Machine − Cream − Skimmed Milk</div>
+          </div>
+
+        </div>
+
+        <!-- ── SECTION 5: LEFT OVER FULL CREAM MILK ── -->
+        <div class="mp-section" id="mpsec-leftover">
+          <div class="mp-sec-title">🪣 Left Over Full Cream Milk</div>
+          <p class="mp-readonly-note">🔒 Auto Calculated — Read Only</p>
+          <p class="mp-readonly-formula">Formula: Milk Procured − Milk To Machine</p>
+
+          <div class="mp-leftover-box">
+            <div class="mp-leftover-row">
+              <span class="mp-leftover-label">Quantity (Kg)</span>
+              <span class="mp-leftover-val" id="lo_kg">—</span>
+            </div>
+            <div class="mp-leftover-row">
+              <span class="mp-leftover-label">Quantity (Litres)</span>
+              <span class="mp-leftover-val" id="lo_litre">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── FORM ACTIONS ── -->
+        <div class="mp-form-actions">
+          <button class="btn-save" id="mp_saveBtn">💾 Save Record</button>
+          <button class="btn-cancel" id="mp_clearBtn">🔄 Clear</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: Records Table -->
+    <div class="mp-records-col">
+      <div class="mp-records-card">
+        <div class="mp-records-header">
+          <span class="mp-records-title">📋 Procurement Records</span>
+          <input class="panel-search" type="search" id="mp_search" placeholder="🔍 Search…" style="width:180px;height:38px;" />
+        </div>
+        <div class="table-wrap" style="border-radius:12px;">
+          <table class="master-table">
+            <thead><tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Shift</th>
+              <th>Type</th>
+              <th>Qty (Kg)</th>
+              <th>Marks</th>
+              <th>Left Over (Kg)</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="mp_tbody">
+              <tr class="empty-row"><td colspan="8">No records yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /mp-layout -->
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenDairyProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- VIEW MODAL -->
+<div class="modal-bg hidden" id="mp_viewModal" role="dialog" aria-modal="true">
+  <div class="modal-box form-modal-box">
+    <div class="form-modal-header">
+      <h2 class="form-modal-title">👁️ View Procurement Record</h2>
+      <button class="btn-modal-x" id="mp_viewClose" aria-label="Close">✕</button>
+    </div>
+    <div class="form-modal-body" id="mp_viewBody" style="display:block;grid-template-columns:1fr;"></div>
+    <div class="form-modal-footer">
+      <button class="btn-cancel" id="mp_viewCloseBtn">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-bg hidden" id="mp_deleteModal" role="dialog" aria-modal="true">
+  <div class="modal-box delete-confirm-box">
+    <div class="modal-big-emoji">🗑️</div>
+    <div class="modal-module-name">Delete Record?</div>
+    <p class="modal-msg">This record will be <strong>soft deleted</strong>.<br/>Data is not permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-delete-confirm" id="mp_deleteConfirmBtn">🗑️ Yes, Delete</button>
+      <button class="btn-cancel" id="mp_deleteCancelBtn">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="milkprocurement.js"></script>
+</body>
+</html>

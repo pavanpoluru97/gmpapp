@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Inventory</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="masters.css" />
+  <link rel="stylesheet" href="inventory.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="top-header">
+  <div class="header-left">
+    <button id="backHomeBtn" class="btn-back-home" title="Back to Home">⬅️</button>
+    <span class="header-logo">📦</span>
+    <div class="header-names">
+      <span class="header-company">GoldenDairyProducts</span>
+      <span class="header-sub">Inventory Stock</span>
+    </div>
+  </div>
+  <div class="header-date-box">
+    📅 <span id="currentDate">--</span>
+  </div>
+  <div class="header-right">
+    <div class="header-user-pill">👤 <span id="loggedInUser">User</span></div>
+    <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="masters-main">
+
+  <!-- Page heading -->
+  <div class="masters-heading">
+    <span class="masters-heading-emoji">📦</span>
+    <div>
+      <div class="masters-heading-title">Inventory Stock</div>
+      <div class="masters-heading-sub">Check raw material availability as of any date &amp; time</div>
+    </div>
+  </div>
+
+  <!-- ══ LAYOUT: datetime selector top, grid below ══ -->
+  <div class="inv-layout">
+
+    <!-- ══════════ TOP: DATE & TIME SELECTOR ══════════ -->
+    <div class="inv-selector-card">
+      <div class="inv-selector-header">
+        <div class="inv-selector-title">🕐 Select Date &amp; Time</div>
+        <div class="inv-selector-note">Inventory is calculated as of the selected date and time</div>
+      </div>
+      <div class="inv-selector-body">
+        <div class="inv-dt-wrap">
+          <div class="form-field">
+            <label class="form-label" for="inv_date">📅 Date <span class="req">*</span></label>
+            <input class="form-input" type="date" id="inv_date" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inv_time">🕐 Time <span class="req">*</span></label>
+            <input class="form-input" type="time" id="inv_time" />
+          </div>
+          <div class="inv-as-of-display" id="inv_asOfDisplay">
+            —
+          </div>
+        </div>
+        <div class="inv-note">
+          ℹ️ The grid updates automatically when you change the date or time. All transactions up to and including the selected date &amp; time are included.
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ BOTTOM: INVENTORY GRID ══════════ -->
+    <div class="inv-grid-card">
+      <div class="inv-grid-header">
+        <div class="inv-grid-title">📋 Raw Material Inventory</div>
+        <div class="inv-grid-meta" id="inv_gridMeta">—</div>
+        <div class="inv-loading-badge hidden" id="inv_loadingBadge">⏳ Calculating…</div>
+      </div>
+
+      <!-- Summary strip -->
+      <div class="inv-summary-strip" id="inv_summaryStrip">
+        <div class="inv-summary-item">
+          <span class="inv-summary-label">Total Materials</span>
+          <span class="inv-summary-val" id="inv_totalMaterials">—</span>
+        </div>
+        <div class="inv-summary-item">
+          <span class="inv-summary-label">In Stock</span>
+          <span class="inv-summary-val inv-val-good" id="inv_inStock">—</span>
+        </div>
+        <div class="inv-summary-item">
+          <span class="inv-summary-label">Zero / Negative</span>
+          <span class="inv-summary-val inv-val-warn" id="inv_zeroStock">—</span>
+        </div>
+        <div class="inv-summary-item">
+          <span class="inv-summary-label">Data Source</span>
+          <span class="inv-summary-val inv-source-val" id="inv_dataSource">—</span>
+        </div>
+      </div>
+
+      <!-- Grid table -->
+      <div class="inv-table-wrap">
+        <table class="inv-table" id="inv_table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Raw Material Name</th>
+              <th class="inv-th-right">Quantity Available</th>
+              <th>Unit</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="inv_tbody">
+            <tr class="inv-empty-row">
+              <td colspan="5">📅 Select a date and time to view inventory.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- No-datetime placeholder (shown before first calculation) -->
+      <div class="inv-placeholder" id="inv_placeholder">
+        <div class="inv-placeholder-emoji">📦</div>
+        <div class="inv-placeholder-text">Select Date &amp; Time above to calculate inventory</div>
+        <div class="inv-placeholder-sub">All raw materials will be shown with their available quantity as of the selected date and time</div>
+      </div>
+
+    </div>
+    <!-- /inv-grid-card -->
+
+  </div>
+  <!-- /inv-layout -->
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="app-footer">
+  GoldenMilkProducts Accounts &copy; <span id="footerYear"></span>
+</footer>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="inventory.js"></script>
+</body>
+</html>

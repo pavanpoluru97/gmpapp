@@ -1,0 +1,283 @@
+/* ================================================================
+   GoldenDairyProducts — dashboard.css
+   Read-only analytics dashboard. Reuses the global design language
+   (Nunito, saffron #f5a623 accents, 16px rounded cards, soft shadows)
+   from style.css / masters.css. Only NEW dashboard-specific rules
+   live here; shared header / footer / toast styles come from style.css.
+================================================================ */
+
+/* ── Layout shell ─────────────────────────────────────────────── */
+.dash-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 18px 60px;
+}
+
+/* Heading row (matches .masters-heading) */
+.dash-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.dash-heading-emoji { font-size: 2.2rem; line-height: 1; }
+.dash-heading-title { font-size: 1.3rem; font-weight: 900; color: #1a1a1a; }
+.dash-heading-sub   { font-size: 0.85rem; font-weight: 600; color: #888; }
+
+/* ── Filter bar ───────────────────────────────────────────────── */
+.dash-filter-bar {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+  position: sticky;
+  top: 78px;
+  z-index: 50;
+}
+.dash-filter-field { display: flex; flex-direction: column; gap: 4px; }
+.dash-filter-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #999;
+}
+.dash-filter-input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fafafa;
+  transition: border-color 0.15s;
+}
+.dash-filter-input:focus { outline: none; border-color: #f5a623; background: #fff; }
+.dash-filter-actions { display: flex; gap: 10px; margin-left: auto; }
+.dash-btn {
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 9px 16px;
+  border: none;
+  transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+}
+.dash-btn:active { transform: translateY(1px); }
+.dash-btn-primary { background: #f5a623; color: #fff; box-shadow: 0 3px 10px rgba(245,166,35,0.3); }
+.dash-btn-primary:hover { background: #e89610; }
+.dash-btn-ghost { background: #f1f1f1; color: #666; }
+.dash-btn-ghost:hover { background: #e6e6e6; }
+
+/* ── Section wrapper ──────────────────────────────────────────── */
+.dash-section { margin-bottom: 26px; }
+.dash-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 12px;
+}
+.dash-section-title { font-size: 1.05rem; font-weight: 900; color: #1a1a1a; }
+.dash-section-emoji { font-size: 1.3rem; }
+.dash-section-insight {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b07400;
+  background: #fff6e0;
+  border-radius: 20px;
+  padding: 3px 12px;
+  margin-left: auto;
+}
+
+/* ── KPI cards (Section 1) ────────────────────────────────────── */
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.dash-kpi-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+  border-left: 6px solid var(--kpi-color, #f5a623);
+  box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+}
+.dash-kpi-top { display: flex; align-items: center; gap: 8px; }
+.dash-kpi-emoji { font-size: 1.5rem; line-height: 1; }
+.dash-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999;
+}
+.dash-kpi-value { font-size: 1.6rem; font-weight: 900; color: #1a1a1a; line-height: 1.1; }
+.dash-kpi-sub   { font-size: 0.72rem; font-weight: 700; color: #aaa; }
+
+/* ── Generic card / chart panel ───────────────────────────────── */
+.dash-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dash-grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+
+.dash-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.dash-card-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dash-chart-wrap { position: relative; width: 100%; height: 300px; }
+.dash-chart-wrap.tall { height: 360px; }
+
+/* ── Small data tables inside cards ───────────────────────────── */
+.dash-mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.dash-mini-table th {
+  text-align: left;
+  font-weight: 800;
+  color: #999;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  padding: 7px 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+.dash-mini-table td { padding: 8px; border-bottom: 1px solid #f5f5f5; font-weight: 700; color: #333; }
+.dash-mini-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dash-mini-table tr:last-child td { border-bottom: none; }
+.dash-rank { display: inline-block; min-width: 20px; font-weight: 900; color: #f5a623; }
+
+/* ── Inventory status badges (Section 8) ──────────────────────── */
+.dash-inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.dash-inv-item {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid #eee;
+  border-left: 6px solid #ccc;
+  background: #fff;
+}
+.dash-inv-item.healthy  { border-left-color: #2e7d32; background: #f1f8f2; }
+.dash-inv-item.low      { border-left-color: #f9a825; background: #fffbf0; }
+.dash-inv-item.critical { border-left-color: #d32f2f; background: #fdf1f1; }
+.dash-inv-name { font-size: 0.88rem; font-weight: 900; color: #1a1a1a; }
+.dash-inv-qty  { font-size: 1.25rem; font-weight: 900; margin-top: 3px; }
+.dash-inv-item.healthy  .dash-inv-qty { color: #2e7d32; }
+.dash-inv-item.low      .dash-inv-qty { color: #c98a00; }
+.dash-inv-item.critical .dash-inv-qty { color: #d32f2f; }
+.dash-inv-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+.dash-inv-item.healthy  .dash-inv-tag { background: #2e7d32; color: #fff; }
+.dash-inv-item.low      .dash-inv-tag { background: #f9a825; color: #5a3d00; }
+.dash-inv-item.critical .dash-inv-tag { background: #d32f2f; color: #fff; }
+.dash-inv-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+.dash-inv-legend span { font-size: 0.76rem; font-weight: 800; color: #666; display: flex; align-items: center; gap: 6px; }
+.dash-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dash-dot.g { background: #2e7d32; }
+.dash-dot.y { background: #f9a825; }
+.dash-dot.r { background: #d32f2f; }
+
+/* ── Insights panel (Section 9) ───────────────────────────────── */
+.dash-insights { display: flex; flex-direction: column; gap: 10px; }
+.dash-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 13px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.dash-insight-icon { font-size: 1.2rem; line-height: 1.4; }
+.dash-insight-text { font-size: 0.92rem; font-weight: 700; color: #333; line-height: 1.45; }
+.dash-insight.good { border-left: 5px solid #2e7d32; }
+.dash-insight.warn { border-left: 5px solid #f9a825; }
+.dash-insight.info { border-left: 5px solid #1976d2; }
+.dash-insight.bad  { border-left: 5px solid #d32f2f; }
+
+/* ── Milk metric mini cards ───────────────────────────────────── */
+.dash-metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.dash-metric {
+  background: #faf7f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.dash-metric-val { font-size: 1.25rem; font-weight: 900; color: #b07400; }
+.dash-metric-lbl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #999; letter-spacing: 0.4px; }
+
+/* ── States ───────────────────────────────────────────────────── */
+.dash-empty { font-size: 0.86rem; font-weight: 700; color: #bbb; padding: 30px 10px; text-align: center; }
+.dash-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  flex-direction: column;
+  gap: 14px;
+}
+.dash-spinner {
+  width: 46px; height: 46px;
+  border: 5px solid #f0e2c4;
+  border-top-color: #f5a623;
+  border-radius: 50%;
+  animation: dash-spin 0.8s linear infinite;
+}
+@keyframes dash-spin { to { transform: rotate(360deg); } }
+.dash-loading-text { font-size: 0.9rem; font-weight: 800; color: #b07400; }
+
+.dash-source-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #888;
+  background: #f1f1f1;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid-2, .dash-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .dash-kpi-grid { grid-template-columns: 1fr; }
+  .dash-filter-bar { position: static; }
+  .dash-metric-row { grid-template-columns: 1fr; }
+}

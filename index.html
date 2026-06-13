@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenDairyProducts — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="home-body">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="top-header">
+    <div class="header-left">
+      <span class="header-logo">🥛</span>
+      <div class="header-names">
+        <span class="header-company">GoldenDairyProducts</span>
+        <span class="header-sub">Accounts</span>
+      </div>
+    </div>
+    <div class="header-date-box" id="headerDate">
+      📅 <span id="currentDate">--</span>
+    </div>
+    <div class="header-right">
+      <div class="header-user-pill">
+        👤 <span id="loggedInUser">User</span>
+      </div>
+      <button class="btn-logout" id="logoutBtn">
+        🚪 Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="home-main">
+
+    <div class="welcome-bar">
+      🙏 &nbsp;Namaste, <strong id="welcomeUser">User</strong>! What do you want to do today?
+    </div>
+
+    <!-- MODULE CARDS GRID -->
+    <div class="cards-grid">
+
+      <!-- 1. Masters -->
+      <button class="nav-card" data-module="Masters" data-link="masters.html" style="--card-bg:#FFF3CD; --card-border:#F5C842;">
+        <div class="card-emoji">⚙️</div>
+        <div class="card-title">Masters</div>
+        <div class="card-desc">Settings &amp; Setup</div>
+      </button>
+
+      <!-- 2. Raw Materials -->
+      <button class="nav-card" data-module="Raw Materials" style="--card-bg:#D4EDDA; --card-border:#4CAF50;">
+        <div class="card-emoji">🌾</div>
+        <div class="card-title">Raw Materials</div>
+        <div class="card-desc">Items &amp; Supplies</div>
+      </button>
+
+      <!-- 3. Employees — FIX: added data-link="employee.html" -->
+      <button class="nav-card" data-module="Employees" data-link="employee.html" style="--card-bg:#D1ECF1; --card-border:#17A2B8;">
+        <div class="card-emoji">👷</div>
+        <div class="card-title">Employees</div>
+        <div class="card-desc">Workers &amp; Staff</div>
+      </button>
+
+      <!-- 4. Inventory Stock -->
+      <button class="nav-card" data-module="Inventory Stock" data-link="inventory.html" style="--card-bg:#E2D9F3; --card-border:#7952B3;">
+        <div class="card-emoji">📦</div>
+        <div class="card-title">Inventory</div>
+        <div class="card-desc">Godown &amp; Store</div>
+      </button>
+
+      <!-- 5. Product Availability -->
+      <button class="nav-card" data-module="Product Availability" data-link="productavailability.html" style="--card-bg:#FFE0CC; --card-border:#E8671A;">
+        <div class="card-emoji">🧴</div>
+        <div class="card-title">Products Ready</div>
+        <div class="card-desc">Available Stock</div>
+      </button>
+
+      <!-- 6. Milk Procurement -->
+      <button class="nav-card" data-module="Milk Procurement" data-link="milkprocurement.html" style="--card-bg:#FDEBD0; --card-border:#F39C12;">
+        <div class="card-emoji">🥛</div>
+        <div class="card-title">Milk Collection</div>
+        <div class="card-desc">Milk Procurement</div>
+      </button>
+
+      <!-- 7. Product Manufacturing — FIX: removed stray </button> that broke the card -->
+      <button class="nav-card" data-module="Product Manufacturing" data-link="manufacturing.html" style="--card-bg:#F5F5F5; --card-border:#607D8B;">
+        <div class="card-emoji">🏭</div>
+        <div class="card-title">Manufacturing</div>
+        <div class="card-desc">Production</div>
+      </button>
+
+      <!-- 8. Sales -->
+      <button class="nav-card" data-module="Sales" data-link="sales.html" style="--card-bg:#FADADD; --card-border:#E53935;">
+        <div class="card-emoji">💰</div>
+        <div class="card-title">Sales</div>
+        <div class="card-desc">Bills &amp; Selling</div>
+      </button>
+
+      <!-- 9. Orders & Advances -->
+      <button class="nav-card" data-module="Orders & Advances" data-link="orders.html" style="--card-bg:#CCECE6; --card-border:#009688;">
+        <div class="card-emoji">🚛</div>
+        <div class="card-title">Orders</div>
+        <div class="card-desc">Advance &amp; Delivery</div>
+      </button>
+
+      <!-- 10. Dashboard -->
+      <button class="nav-card" data-module="Dashboard" data-link="dashboard.html" style="--card-bg:#FCE4EC; --card-border:#E91E63;">
+        <div class="card-emoji">📊</div>
+        <div class="card-title">Dashboard</div>
+        <div class="card-desc">Reports &amp; Summary</div>
+      </button>
+
+      <!-- 11. Overhead Costs -->
+      <button class="nav-card" data-module="Overhead Costs" style="--card-bg:#E8F4FD; --card-border:#1565C0;">
+        <div class="card-emoji">🏗️</div>
+        <div class="card-title">Overhead Costs</div>
+        <div class="card-desc">Factory &amp; Running Costs</div>
+      </button>
+
+      <!-- 12. Other Expenses -->
+      <button class="nav-card" data-module="Other Expenses" style="--card-bg:#F3E5F5; --card-border:#7B1FA2;">
+        <div class="card-emoji">🧾</div>
+        <div class="card-title">Other Expenses</div>
+        <div class="card-desc">Miscellaneous Spending</div>
+      </button>
+
+      <!-- 13. Losses -->
+      <button class="nav-card" data-module="Losses" style="--card-bg:#FFF8E1; --card-border:#FBC02D;">
+        <div class="card-emoji">📉</div>
+        <div class="card-title">Losses</div>
+        <div class="card-desc">Track &amp; Record Losses</div>
+      </button>
+
+    </div>
+    <!-- /cards-grid -->
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="app-footer">
+    GoldenMilkProducts Accounts &copy; <span id="footerYear"></span>
+  </footer>
+
+  <!-- ══════════ COMING SOON MODAL ══════════ -->
+  <div class="modal-bg hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-big-emoji" id="modalEmoji">📦</div>
+      <div class="modal-module-name" id="modalName">Module</div>
+      <p class="modal-msg">🔧 This section is coming soon!<br/>It is being built for you.</p>
+      <button class="btn-modal-ok" id="modalClose">
+        👍 &nbsp; OK, Go Back
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
